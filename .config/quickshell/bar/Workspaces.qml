@@ -15,7 +15,8 @@ RowLayout {
     readonly property int dot: 7
     readonly property int activeExtra: 15   // active pill is 22px instead of 7px
     readonly property int fitting: Math.floor((targetWidth - activeExtra + spacing) / (dot + spacing))
-    readonly property int count: Math.max(5, fitting, Hyprland.focusedWorkspace?.id ?? 0,
+    readonly property int maxAuto: 10   // keybinds cover workspaces 1-10
+    readonly property int count: Math.max(5, Math.min(maxAuto, fitting), Hyprland.focusedWorkspace?.id ?? 0,
         ...Hyprland.workspaces.values.filter(w => w.id > 0 && w.toplevels.values.length > 0).map(w => w.id))
 
     Repeater {

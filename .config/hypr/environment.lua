@@ -9,7 +9,7 @@
 --
 --
 --
-hl.env("XCURSOR_SIZE", "24")
+hl.env("XCURSOR_SIZE", "32")
 hl.env("XCURSOR_THEME", "OutLier")
 
 hl.env("QT_QPA_PLATFORM", "wayland")
