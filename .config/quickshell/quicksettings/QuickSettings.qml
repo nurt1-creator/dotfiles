@@ -1,6 +1,6 @@
 // Quick settings (click the volume in the bar, or Super + P): a glass card under
 // the bar with toggles (network, Bluetooth, Do Not Disturb, microphone),
-// output / input volume sliders with device pickers, uptime and power buttons.
+// monitor brightness, output / input volume sliders with device pickers, uptime and power buttons.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -26,7 +26,7 @@ PanelWindow {
 
     function toggle() {
         open = !open
-        if (open) { expanded = ""; net.running = true; up.running = true; card.forceActiveFocus() }
+        if (open) { expanded = ""; net.running = true; up.running = true; Brightness.refresh(); card.forceActiveFocus() }
     }
     function run(cmd) { open = false; Quickshell.execDetached(cmd) }
 
@@ -192,6 +192,9 @@ PanelWindow {
 
             // Night light: warmth (while on) and the schedule
             NightRow { Layout.fillWidth: true }
+
+            // ---------- Monitor brightness (DDC/CI) ----------
+            BrightnessRow { Layout.fillWidth: true }
 
             // ---------- Volume ----------
             VolumeRow {

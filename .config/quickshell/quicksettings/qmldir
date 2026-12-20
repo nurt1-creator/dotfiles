@@ -6,3 +6,5 @@ IconBtn 1.0 IconBtn.qml
 singleton NightLight 1.0 NightLight.qml
 NightRow 1.0 NightRow.qml
 TimeChip 1.0 TimeChip.qml
+singleton Brightness 1.0 Brightness.qml
+BrightnessRow 1.0 BrightnessRow.qml

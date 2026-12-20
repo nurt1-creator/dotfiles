@@ -68,6 +68,8 @@ core=(
     pipewire pipewire-pulse wireplumber pavucontrol playerctl networkmanager
     # Clipboard, screenshots, helpers used by the scripts
     wl-clipboard cliphist grim slurp imagemagick libnotify xdg-utils jq curl git rsync lsd
+    # Monitor brightness slider (DDC/CI over i2c)
+    i2c-tools
 )
 apps=(firefox dolphin zed neovim btop fastfetch)
 aur=(ttf-material-symbols-variable-git)   # icon font used by Quickshell and rofi
@@ -166,6 +168,15 @@ setup_services() {
     run sudo systemctl enable --now NetworkManager.service
     run systemctl --user enable --now pipewire.socket pipewire-pulse.socket wireplumber.service
     ok "NetworkManager, PipeWire"
+
+    # Monitor brightness slider talks DDC/CI over i2c: needs the module and the i2c group
+    if ask "Enable the monitor brightness slider (loads i2c-dev, adds you to the i2c group)?" y; then
+        run sudo sh -c 'echo i2c-dev > /etc/modules-load.d/i2c-dev.conf'
+        run sudo modprobe i2c-dev
+        getent group i2c >/dev/null || run sudo groupadd i2c
+        run sudo usermod -aG i2c "$USER"
+        ok "i2c (log out and in again for the group to apply)"
+    fi
 
     # Quickshell is the notification daemon: keep others from grabbing D-Bus
     local unit

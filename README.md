@@ -32,6 +32,7 @@ One glass island at the top, one accent color taken from the wallpaper, the same
 - **Glass everywhere.** Translucent panels with blur, the same corner radius (14 outside, 10 inside) in Hyprland, Quickshell and rofi.
 - **Notifications (Quickshell).** Popups slide out from under the bar; the notification center floats in the middle of the screen. Do Not Disturb with a right click on the bell.
 - **Quick settings.** Network, Bluetooth (if present), Do Not Disturb, microphone, night light, volume sliders and audio device switching.
+- **Monitor brightness.** A slider in quick settings that talks to the monitor over DDC/CI (needs `i2c-tools`; the installer sets up the i2c group).
 - **Night light.** Warmth slider and an automatic schedule you can change (by default 20:00–07:00), via hyprsunset.
 - **Music widget.** Cover, track info, a seekable progress bar and controls for any MPRIS player (Spotify, the browser, mpv…).
 - **On-screen indicators.** Volume (the border of the pill fills up like a ring) and keyboard layout.
