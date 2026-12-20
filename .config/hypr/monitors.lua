@@ -15,3 +15,11 @@ hl.monitor({
     position = "0x0",
     scale    = 1,
 })
+
+-- Any other monitor (e.g. on another machine): native resolution, placed automatically
+hl.monitor({
+    output   = "",
+    mode     = "preferred",
+    position = "auto",
+    scale    = "auto",
+})
