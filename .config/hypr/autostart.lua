@@ -15,7 +15,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaync -s $HOME/.config/swaync/style.css")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("qs -d")  -- бар на Quickshell
     -- Обои + цветовая тема: восстанавливает последние выбранные обои
     hl.exec_cmd("$HOME/.config/hypr/Scripts/set-wall.sh")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")

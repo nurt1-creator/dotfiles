@@ -14,7 +14,7 @@ pcall(require, "colors")
 
 -- Layer rules (бывшие layerrule + blurls из windowrules.conf)
 hl.layer_rule({
-    match        = { namespace = "waybar" },
+    match        = { namespace = "quickshell-bar" },
     blur         = true,
     ignore_alpha = 0.2,
 })

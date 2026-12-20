@@ -27,7 +27,7 @@ awww img "$wall" \
 mkdir -p "$HOME/.cache"
 ln -sfn "$wall" "$current"
 
-# Палитра из обоев → kitty, rofi, swaync, waybar, рамки окон, quickshell
+# Палитра из обоев → kitty, rofi, swaync, рамки окон, quickshell
 if ! err=$(matugen image "$wall" -m dark --source-color-index 0 -q 2>&1); then
     notify-send "Тема" "matugen не смог создать палитру: $err"
     exit 1
