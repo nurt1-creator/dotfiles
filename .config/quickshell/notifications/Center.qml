@@ -104,24 +104,28 @@ PanelWindow {
                 }
             }
 
-            // ---------- Empty state ----------
-            ColumnLayout {
+            // ---------- Empty state (centered in the panel) ----------
+            Item {
                 visible: Notifs.count === 0
                 Layout.fillWidth: true
-                Layout.topMargin: 18
-                Layout.bottomMargin: 22
-                spacing: 6
-                Text {
-                    Layout.alignment: Qt.AlignHCenter
-                    text: Notifs.dnd ? "notifications_off" : "notifications"
-                    font.family: Theme.iconFont; font.pixelSize: 40
-                    color: Theme.outline
-                }
-                Text {
-                    Layout.alignment: Qt.AlignHCenter
-                    text: Notifs.dnd ? "Do not disturb is on" : "No notifications"
-                    font.family: Theme.font; font.pixelSize: 13; font.bold: true
-                    color: Theme.textDim
+                Layout.preferredHeight: empty.implicitHeight + 40
+
+                Column {
+                    id: empty
+                    anchors.centerIn: parent
+                    spacing: 6
+                    Text {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: Notifs.dnd ? "notifications_off" : "notifications"
+                        font.family: Theme.iconFont; font.pixelSize: 40
+                        color: Theme.outline
+                    }
+                    Text {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: Notifs.dnd ? "Do not disturb is on" : "No notifications"
+                        font.family: Theme.font; font.pixelSize: 13; font.bold: true
+                        color: Theme.textDim
+                    }
                 }
             }
         }
