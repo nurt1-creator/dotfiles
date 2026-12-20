@@ -60,8 +60,6 @@ core=(
     # Desktop
     hyprland hyprlock hyprsunset xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
     polkit-gnome qt6-wayland qt6-svg
-    # App theming: GTK (adw-gtk3 + libadwaita) and Qt (qt6ct) follow the wallpaper colors
-    adw-gtk-theme qt6ct
     # Shell (bar, notifications, widgets), launcher, theme, wallpaper
     quickshell rofi matugen awww
     # Terminal and fonts
@@ -137,15 +135,6 @@ install_configs() {
         ok "cursor themes"
     fi
     run mkdir -p "$HOME/.local/state/quickshell"
-
-    # GTK apps: dark adw-gtk3 theme, icons and cursor
-    if command -v gsettings >/dev/null; then
-        run gsettings set org.gnome.desktop.interface color-scheme prefer-dark
-        run gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark
-        run gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark
-        run gsettings set org.gnome.desktop.interface cursor-theme Fuchsia
-        ok "GTK theme settings"
-    fi
 }
 
 # ---------- Zsh ----------
