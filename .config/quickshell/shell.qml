@@ -5,6 +5,7 @@ import "bar"
 import "wallpaper"
 import "notifications"
 import "osd"
+import "cheatsheet"
 
 ShellRoot {
     // One bar per monitor
@@ -23,4 +24,7 @@ ShellRoot {
     // OSDs under the bar: keyboard layout and volume
     LayoutOsd {}
     VolumeOsd {}
+
+    // Keybind cheatsheet (Super + /)
+    Cheatsheet {}
 }

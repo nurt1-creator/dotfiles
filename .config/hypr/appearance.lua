@@ -32,6 +32,13 @@ hl.layer_rule({
     ignore_alpha = 0.1,
 })
 
+-- Quickshell keybind cheatsheet
+hl.layer_rule({
+    match        = { namespace = "quickshell-cheatsheet" },
+    blur         = true,
+    ignore_alpha = 0.1,
+})
+
 -- Quickshell wallpaper picker: blur behind the dimmed backdrop
 hl.layer_rule({
     match        = { namespace = "quickshell-wallpaper" },
