@@ -1,4 +1,4 @@
-// Мониторинг системы: CPU, память, диск, температура. Один на весь бар.
+// System monitor: CPU, memory, disk, temperature. Shared by the whole bar.
 pragma Singleton
 import QtQuick
 import Quickshell
@@ -15,7 +15,7 @@ Singleton {
     property string diskText: ""
     property string tempPath: ""
 
-    // Есть ли что-то тревожное (подсвечиваем иконку мониторинга)
+    // Is anything critical? (the monitor icon turns red)
     readonly property bool warning: cpu >= 90 || memPct >= 90 || temp >= 80 || diskPct >= 90
 
     property var _prev: null
@@ -50,14 +50,14 @@ Singleton {
         }
     }
 
-    // Датчик температуры процессора (k10temp у AMD, coretemp у Intel)
+    // CPU temperature sensor (k10temp on AMD, coretemp on Intel)
     Process {
         running: true
         command: ["sh", "-c", "for h in /sys/class/hwmon/hwmon*; do case $(cat $h/name) in k10temp|coretemp|zenpower) echo $h/temp1_input; exit;; esac; done"]
         stdout: StdioCollector { onStreamFinished: root.tempPath = text.trim() }
     }
 
-    // Диск раз в минуту: "<процент> <занято> <всего>"
+    // Disk once a minute: "<percent> <used> <size>"
     Process {
         id: df
         command: ["sh", "-c", "df -h --output=pcent,used,size / | tail -1"]

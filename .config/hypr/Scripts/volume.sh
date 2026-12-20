@@ -7,12 +7,12 @@ RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp}"
 LOCK_FILE="$RUNTIME_DIR/volume.lock"
 ID_FILE="$RUNTIME_DIR/volume-notify.id"
 
-# Выполняем запуски скрипта строго по очереди: при быстром вращении колесика
-# каждый запуск ждёт предыдущий, а не работает параллельно с ним.
+# Run invocations strictly one at a time: when the wheel spins fast,
+# each run waits for the previous one instead of racing it.
 exec 200>"$LOCK_FILE"
 flock 200
 
-# Показывает уведомление, заменяя предыдущее по сохранённому ID.
+# Shows a notification, replacing the previous one by its saved ID.
 notify_volume() {
     local value=$1 id=0 new_id
     [ -f "$ID_FILE" ] && id=$(<"$ID_FILE")

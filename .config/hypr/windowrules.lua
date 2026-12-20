@@ -9,7 +9,7 @@
 --
 --
 --
--- Плавающие окна с заданным размером и центрированием
+-- Floating windows with a fixed size, centered
 hl.window_rule({
     match  = { class = "^(pavucontrol)$" },
     float  = true,
@@ -29,31 +29,31 @@ hl.window_rule({
     center = true,
 })
 
--- Плавающие + по центру
+-- Floating + centered
 hl.window_rule({
     match  = { class = "^(file_progress|dialog|download|notification|error|splash|confirmreset)$" },
     float  = true,
     center = true,
 })
 
--- Плавающие без центрирования
+-- Floating, not centered
 hl.window_rule({
     match = { class = "^(org.kde.polkit-kde-authentication-agent-1|confirm)$" },
     float = true,
 })
 
--- Прозрачность
+-- Opacity
 hl.window_rule({ match = { class = "^(kitty)$" },   opacity = "0.80 0.65" })
 hl.window_rule({ match = { class = "^(thunar)$" },  opacity = "0.85 0.70" })
 hl.window_rule({ match = { class = "^(code)$" },    opacity = "0.85 0.70" })
 hl.window_rule({ match = { class = "^(firefox)$" }, opacity = "0.90 0.75" })
 
--- Steam-игры
+-- Steam games
 hl.window_rule({
     match      = { class = "^(steam_app).*" },
     fullscreen = true,
     workspace  = "5",
-    monitor    = "1", -- у тебя один монитор (DP-2), так что это правило, скорее всего, ни на что не влияет
+    monitor    = "1", -- only one monitor (DP-2), so this rule most likely has no effect
 })
 
 -- showmethekey
@@ -65,8 +65,7 @@ hl.window_rule({
     no_focus    = true,
 })
 
--- Было: windowrulev2 = noborder 0, class:^()$
--- Ничего не делает (border_size и так 0 глобально), поэтому убрано.
+-- Removed: windowrulev2 = noborder 0, class:^()$ (it had no effect)
 
 -- Picture-in-Picture
 hl.window_rule({

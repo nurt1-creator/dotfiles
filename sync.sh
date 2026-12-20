@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Копирует актуальные конфиги из ~/.config в этот репозиторий.
+# Copies the current configs from ~/.config into this repository.
 set -e
 repo="$(cd "$(dirname "$0")" && pwd)"
 dirs=(hypr quickshell matugen rofi kitty swaync swaylock fastfetch btop gtk-3.0 nvim zed)
@@ -10,4 +10,4 @@ done
 mkdir -p "$repo/.config/Code - OSS/User"
 cp "$HOME/.config/Code - OSS/User/settings.json" "$repo/.config/Code - OSS/User/"
 cp "$HOME/.zshrc" "$HOME/.p10k.zsh" "$repo/"
-echo "Готово: конфиги скопированы в $repo"
+echo "Done: configs copied to $repo"

@@ -1,7 +1,7 @@
 # Swaylock Configuration
-# Поместите этот файл в ~/.config/swaylock/config
+# Place this file at ~/.config/swaylock/config
 
-# Основные настройки
+# General settings
 daemonize
 screenshots
 clock

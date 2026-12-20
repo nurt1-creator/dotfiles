@@ -1,4 +1,4 @@
-// Системный трей. ЛКМ — открыть приложение, ПКМ — его меню.
+// System tray. Left click: open the app, right click: its menu.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell

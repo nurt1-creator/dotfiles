@@ -1,4 +1,4 @@
-// Громкость. Прокрутка — ±5% (с уведомлением), клик — без звука, ПКМ — pavucontrol.
+// Volume. Scroll: +/-5% (with a notification), click: mute, right click: pavucontrol.
 import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire

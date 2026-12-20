@@ -1,5 +1,5 @@
-// Бар: один островок по центру сверху.
-// [ рабочие столы | часы | громкость  уведомления  мониторинг  трей ]
+// The bar: a single pill at the top center with the clock exactly in the middle.
+// [ workspaces | clock | volume  notifications  monitor  tray ]
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -8,8 +8,8 @@ import Quickshell.Wayland
 PanelWindow {
     id: bar
     anchors { top: true; left: true; right: true }
-    // Окно выше островка, чтобы в нём помещалась панель мониторинга.
-    // Клики проходят насквозь везде, кроме островка и открытой панели (mask).
+    // The window is taller than the pill so the monitor popup fits inside it.
+    // The input mask lets clicks pass through everywhere except the pill and the open popup.
     implicitHeight: 320
     exclusiveZone: Theme.marginTop + Theme.pillHeight
     color: "transparent"
@@ -20,7 +20,7 @@ PanelWindow {
         Region { item: stats.visible ? stats : null }
     }
 
-    // Панель мониторинга открыта, пока курсор на кнопке или на самой панели
+    // The monitor popup stays open while the cursor is on the button or on the popup
     property bool statsOpen: false
     Timer { id: closeTimer; interval: 250; onTriggered: bar.statsOpen = false }
     readonly property bool statsHover: monitor.hovered || stats.hovered
@@ -28,6 +28,9 @@ PanelWindow {
         if (statsHover) { closeTimer.stop(); statsOpen = true }
         else closeTimer.restart()
     }
+
+    // Both sides get the same width, so the clock always sits in the exact center
+    readonly property real sideWidth: Math.max(left.implicitWidth, right.implicitWidth)
 
     Rectangle {
         id: pill
@@ -39,7 +42,6 @@ PanelWindow {
         border.width: 1
         border.color: Theme.outlineVariant
 
-        Behavior on implicitWidth { NumberAnimation { duration: Theme.anim; easing.type: Easing.OutCubic } }
         Behavior on color { ColorAnimation { duration: Theme.anim * 2 } }
         Behavior on border.color { ColorAnimation { duration: Theme.anim * 2 } }
 
@@ -48,18 +50,35 @@ PanelWindow {
             anchors.centerIn: parent
             spacing: 2
 
-            Workspaces {}
+            Item {
+                implicitWidth: bar.sideWidth
+                implicitHeight: left.implicitHeight
+                Behavior on implicitWidth { NumberAnimation { duration: Theme.anim; easing.type: Easing.OutCubic } }
+                Workspaces { id: left; anchors.centerIn: parent }
+            }
+
             Divider {}
             Clock {}
             Divider {}
-            Volume {}
-            Notifications {}
-            Module {
-                id: monitor
-                icon: "monitoring"
-                iconColor: Stats.warning ? Theme.error : Theme.primary
+
+            Item {
+                implicitWidth: bar.sideWidth
+                implicitHeight: right.implicitHeight
+                Behavior on implicitWidth { NumberAnimation { duration: Theme.anim; easing.type: Easing.OutCubic } }
+                RowLayout {
+                    id: right
+                    anchors.centerIn: parent
+                    spacing: 2
+                    Volume {}
+                    Notifications {}
+                    Module {
+                        id: monitor
+                        icon: "monitoring"
+                        iconColor: Stats.warning ? Theme.error : Theme.primary
+                    }
+                    Tray { bar: bar }
+                }
             }
-            Tray { bar: bar }
         }
     }
 

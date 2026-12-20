@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Ставит обои и перекрашивает весь рабочий стол под них (через matugen).
+# Sets the wallpaper and recolors the whole desktop to match it (via matugen).
 #
-#   set-wall.sh /путь/к/картинке   — поставить новые обои
-#   set-wall.sh                    — вернуть последние обои (для автозапуска)
+#   set-wall.sh /path/to/image   - set a new wallpaper
+#   set-wall.sh                  - restore the last wallpaper (used on login)
 
 walls="$HOME/.config/hypr/image"
-current="$HOME/.cache/current_wall"   # ссылка на текущие обои
+current="$HOME/.cache/current_wall"   # symlink to the current wallpaper
 
 wall="$1"
 [ -z "$wall" ] && wall=$(readlink -f "$current" 2>/dev/null)
 [ -f "$wall" ] || wall=$(find "$walls" -maxdepth 1 -type f | sort | head -n 1)
-[ -f "$wall" ] || { notify-send "Обои" "Не найдено ни одной картинки в $walls"; exit 1; }
+[ -f "$wall" ] || { notify-send "Wallpaper" "No images found in $walls"; exit 1; }
 
-# Демон обоев должен работать
+# Make sure the wallpaper daemon is running
 if ! awww query >/dev/null 2>&1; then
     awww-daemon >/dev/null 2>&1 &
     for _ in $(seq 20); do awww query >/dev/null 2>&1 && break; sleep 0.1; done
@@ -27,8 +27,8 @@ awww img "$wall" \
 mkdir -p "$HOME/.cache"
 ln -sfn "$wall" "$current"
 
-# Палитра из обоев → kitty, rofi, swaync, рамки окон, quickshell
+# Palette from the wallpaper -> kitty, rofi, swaync, window borders, quickshell
 if ! err=$(matugen image "$wall" -m dark --source-color-index 0 -q 2>&1); then
-    notify-send "Тема" "matugen не смог создать палитру: $err"
+    notify-send "Theme" "matugen failed to build a palette: $err"
     exit 1
 fi

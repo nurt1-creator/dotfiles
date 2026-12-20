@@ -1,4 +1,4 @@
-// Один модуль: иконка + текст, с кликами и прокруткой.
+// A single module: icon + text, with clicks and scrolling.
 import QtQuick
 import QtQuick.Layouts
 
@@ -47,7 +47,7 @@ Item {
         }
     }
 
-    // Подсветка при наведении
+    // Hover highlight
     Rectangle {
         anchors.fill: parent
         radius: height / 2

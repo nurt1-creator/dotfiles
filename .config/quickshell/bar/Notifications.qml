@@ -1,4 +1,4 @@
-// Уведомления swaync. Клик — панель уведомлений, ПКМ — «не беспокоить».
+// swaync notifications. Click: notification center, right click: do not disturb.
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -16,7 +16,7 @@ Module {
     onClicked: Quickshell.execDetached(["swaync-client", "-t", "-sw"])
     onRightClicked: Quickshell.execDetached(["swaync-client", "-d", "-sw"])
 
-    // swaync-client -swb печатает строку JSON при каждом изменении
+    // swaync-client -swb prints a JSON line on every change
     Process {
         id: watch
         running: true
@@ -30,7 +30,7 @@ Module {
                 } catch (e) {}
             }
         }
-        // если swaync перезапустился — переподключаемся
+        // reconnect if swaync restarts
         onExited: restart.start()
     }
     Timer { id: restart; interval: 2000; onTriggered: watch.running = true }

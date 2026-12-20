@@ -1,4 +1,4 @@
-// Часы крупным шрифтом. Клик — 24ч / 12ч.
+// Large clock. Click toggles 24h / 12h.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -8,8 +8,8 @@ Text {
     property bool alt: false
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
-    Layout.leftMargin: 6
-    Layout.rightMargin: 6
+    Layout.leftMargin: 8
+    Layout.rightMargin: 8
     text: Qt.formatTime(clock.date, alt ? "h:mm AP" : "HH:mm")
     font.family: Theme.font
     font.pixelSize: Theme.clockSize

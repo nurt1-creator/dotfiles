@@ -52,10 +52,10 @@ configuration {
     element-radius:              8px;
     element-spacing:             10px;
 
-    /* Размеры карточек с обоями */
-    preview-size:                220px;   /* размер превью */
-    preview-columns:             4;       /* сколько обоев в одном ряду */
-    preview-rows:                1;       /* 1 = один горизонтальный ряд, 2 = сетка */
+    /* Wallpaper card sizes */
+    preview-size:                220px;   /* preview size */
+    preview-columns:             4;       /* wallpapers per row */
+    preview-rows:                1;       /* 1 = single horizontal row, 2 = grid */
 }
 
 /*****----- Main Window -----*****/
@@ -173,7 +173,7 @@ element {
     border-color:                @border-colour;
     background-color:            transparent;
     text-color:                  @foreground-colour;
-    orientation:                 vertical;   /* иконка сверху, название снизу */
+    orientation:                 vertical;   /* icon on top, name below */
     cursor:                      pointer;
 }
 element normal.normal {

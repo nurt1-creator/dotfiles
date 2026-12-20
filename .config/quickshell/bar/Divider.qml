@@ -1,4 +1,4 @@
-// Тонкая вертикальная черта между группами.
+// Thin vertical line between groups.
 import QtQuick
 import QtQuick.Layouts
 

@@ -1,5 +1,5 @@
-// Рабочие столы: 5 точек всегда, дальше (6, 7…) появляются, когда на них зашли.
-// Активный — вытянутая «таблетка» акцентного цвета.
+// Workspaces: 5 dots are always shown; 6, 7, ... appear while in use.
+// The active one stretches into an accent-colored pill.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Hyprland
@@ -7,8 +7,6 @@ import Quickshell.Hyprland
 RowLayout {
     id: root
     spacing: 7
-    Layout.leftMargin: 6
-    Layout.rightMargin: 4
 
     readonly property int base: 5
     readonly property int count: Math.max(base, Hyprland.focusedWorkspace?.id ?? 0,
@@ -39,7 +37,7 @@ RowLayout {
             Behavior on implicitWidth { NumberAnimation { duration: Theme.anim; easing.type: Easing.OutBack } }
             Behavior on color { ColorAnimation { duration: Theme.anim } }
 
-            // Увеличенная зона клика, чтобы не целиться в 7 пикселей
+            // Larger click area so you don't have to aim at 7 pixels
             Item {
                 anchors.centerIn: parent
                 width: parent.width + 7; height: 24

@@ -1,4 +1,4 @@
-// Всплывающая панель мониторинга: CPU, память, диск, температура.
+// System monitor popup: CPU, memory, disk, temperature.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -15,7 +15,7 @@ Rectangle {
     border.width: 1
     border.color: Theme.outlineVariant
 
-    // Плавное появление: выезжает сверху и проявляется
+    // Smooth appearance: slides down and fades in
     opacity: open ? 1 : 0
     visible: opacity > 0
     transform: Translate { y: root.open ? 0 : -8; Behavior on y { NumberAnimation { duration: Theme.anim; easing.type: Easing.OutCubic } } }
@@ -62,15 +62,15 @@ Rectangle {
         spacing: 12
 
         Text {
-            text: { const s = Qt.locale("ru_RU").toString(clock.date, "dddd, d MMMM"); return s.charAt(0).toUpperCase() + s.slice(1) }
+            text: { return Qt.locale("en_US").toString(clock.date, "dddd, MMMM d") }
             font.family: Theme.font; font.pixelSize: 13; font.bold: true
             color: Theme.text
             Layout.bottomMargin: 2
         }
         Row { icon: "memory";            label: "CPU";         value: Stats.cpu + "%";  fraction: Stats.cpu / 100;     alarm: Stats.cpu >= 90 }
-        Row { icon: "memory_alt";        label: "Память";      value: Stats.memGb.toFixed(1) + " / " + Stats.memTotalGb.toFixed(0) + " Gb"
+        Row { icon: "memory_alt";        label: "Memory";      value: Stats.memGb.toFixed(1) + " / " + Stats.memTotalGb.toFixed(0) + " Gb"
               fraction: Stats.memPct / 100; alarm: Stats.memPct >= 90 }
-        Row { icon: "hard_drive";        label: "Диск /";      value: Stats.diskText;   fraction: Stats.diskPct / 100; alarm: Stats.diskPct >= 90 }
-        Row { icon: "device_thermostat"; label: "Температура"; value: Stats.temp + "°C"; fraction: Stats.temp / 100;    alarm: Stats.temp >= 80 }
+        Row { icon: "hard_drive";        label: "Disk /";      value: Stats.diskText;   fraction: Stats.diskPct / 100; alarm: Stats.diskPct >= 90 }
+        Row { icon: "device_thermostat"; label: "Temperature"; value: Stats.temp + "°C"; fraction: Stats.temp / 100;    alarm: Stats.temp >= 80 }
     }
 }

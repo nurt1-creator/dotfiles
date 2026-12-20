@@ -1,10 +1,10 @@
-# matugen: берёт цвета из обоев и раскладывает их по всем программам.
-# Запускается из ~/.config/hypr/Scripts/set-wall.sh при смене обоев.
+# matugen: builds a color palette from the wallpaper and writes it to every app.
+# Run by ~/.config/hypr/Scripts/set-wall.sh whenever the wallpaper changes.
 
 [config]
 
-# Базовые цвета для терминала. matugen подгоняет их под палитру обоев,
-# поэтому красный/зелёный и т.д. остаются узнаваемыми, но в тон теме.
+# Base terminal colors. matugen harmonizes them with the wallpaper palette,
+# so red/green/etc. stay recognizable but match the theme.
 [config.custom_colors]
 red     = "#e06c75"
 green   = "#98c379"

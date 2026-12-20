@@ -9,7 +9,7 @@
 --                         /$$  | $$
 --                        |  $$$$$$/
 --                         \______/
-local mainMod = "SUPER" -- клавиша "Windows"
+local mainMod = "SUPER" -- the "Windows" key
 local terminal = "kitty"
 local fileManager = "dolphin"
 local menu = "$HOME/.config/rofi/launcher/app-launcher.sh"
@@ -17,7 +17,7 @@ local window = "$HOME/.config/rofi/launcher/window-launcher.sh"
 local browser = "firefox"
 local ide = "zeditor"
 
--- Приложения и скрипты
+-- Apps and scripts
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
@@ -38,13 +38,13 @@ hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("$HOME/.config/rofi/wallselect/wallse
 hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(window))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("~/.config/hypr/Scripts/layout.sh"))
 
--- Фокус
+-- Focus
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
 
--- Воркспейсы 1-6 (чтобы вернуть 7-10, поставь верхнюю границу 10; для 10 нужна клавиша 0)
+-- Workspaces 1-6 (for 7-10 raise the upper bound to 10; workspace 10 uses the 0 key)
 for i = 1, 6 do
 	local key = tostring(i)
 	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
@@ -60,15 +60,15 @@ hl.bind(mainMod .. " + SHIFT + ALT + left", hl.dsp.window.move({ workspace = "-1
 
 hl.bind(mainMod .. " + ALT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
--- Колесо мыши: переключение воркспейсов
+-- Mouse wheel: switch workspaces
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
--- Перетаскивание/ресайз окон мышью
+-- Move/resize windows with the mouse
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Громкость, яркость (bindel -> locked + repeating)
+-- Volume, brightness (bindel -> locked + repeating)
 hl.bind(
 	"XF86AudioRaiseVolume",
 	hl.dsp.exec_cmd("$HOME/.config/hypr/Scripts/volume.sh up"),
@@ -92,7 +92,7 @@ hl.bind(
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
--- Медиа-клавиши (bindl -> locked)
+-- Media keys (bindl -> locked)
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })

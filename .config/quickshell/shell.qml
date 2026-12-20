@@ -1,10 +1,10 @@
-// Точка входа Quickshell. Запуск: qs   (перезапуск: killall qs; qs -d)
+// Quickshell entry point. Run: qs -d   (restart: ~/.config/hypr/Scripts/reload_bar.sh)
 import QtQuick
 import Quickshell
 import "bar"
 
 ShellRoot {
-    // Бар на каждом мониторе
+    // One bar per monitor
     Variants {
         model: Quickshell.screens
         Bar { required property var modelData; screen: modelData }
