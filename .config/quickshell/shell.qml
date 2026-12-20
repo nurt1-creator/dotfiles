@@ -6,6 +6,7 @@ import "wallpaper"
 import "notifications"
 import "osd"
 import "cheatsheet"
+import "music"
 
 ShellRoot {
     // One bar per monitor
@@ -27,4 +28,7 @@ ShellRoot {
 
     // Keybind cheatsheet (Super + /)
     Cheatsheet {}
+
+    // Music widget (Super + M)
+    Music {}
 }
