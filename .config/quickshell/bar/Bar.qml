@@ -54,7 +54,7 @@ PanelWindow {
                 implicitWidth: bar.sideWidth
                 implicitHeight: left.implicitHeight
                 Behavior on implicitWidth { NumberAnimation { duration: Theme.anim; easing.type: Easing.OutCubic } }
-                Workspaces { id: left; anchors.centerIn: parent }
+                Workspaces { id: left; anchors.centerIn: parent; targetWidth: right.implicitWidth }
             }
 
             Divider {}

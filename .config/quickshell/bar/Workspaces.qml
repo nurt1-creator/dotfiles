@@ -1,4 +1,5 @@
-// Workspaces: 5 dots are always shown; 6, 7, ... appear while in use.
+// Workspaces: as many dots as fit the width of the right half of the pill,
+// so both sides look symmetric (at least 5; more appear if a higher one is in use).
 // The active one stretches into an accent-colored pill.
 import QtQuick
 import QtQuick.Layouts
@@ -8,8 +9,13 @@ RowLayout {
     id: root
     spacing: 7
 
-    readonly property int base: 5
-    readonly property int count: Math.max(base, Hyprland.focusedWorkspace?.id ?? 0,
+    // Width to fill (the right half of the pill); set by Bar.qml
+    property real targetWidth: 0
+
+    readonly property int dot: 7
+    readonly property int activeExtra: 15   // active pill is 22px instead of 7px
+    readonly property int fitting: Math.floor((targetWidth - activeExtra + spacing) / (dot + spacing))
+    readonly property int count: Math.max(5, fitting, Hyprland.focusedWorkspace?.id ?? 0,
         ...Hyprland.workspaces.values.filter(w => w.id > 0 && w.toplevels.values.length > 0).map(w => w.id))
 
     Repeater {
@@ -25,8 +31,8 @@ RowLayout {
             readonly property bool urgent: hw?.urgent ?? false
 
             Layout.alignment: Qt.AlignVCenter
-            implicitWidth: active ? 22 : 7
-            implicitHeight: 7
+            implicitWidth: active ? root.dot + root.activeExtra : root.dot
+            implicitHeight: root.dot
             radius: 3.5
             color: active ? Theme.primary
                  : urgent ? Theme.error
