@@ -13,6 +13,13 @@
 pcall(require, "colors")
 
 -- Layer rules
+-- rofi menus: blur behind the translucent glass
+hl.layer_rule({
+    match        = { namespace = "rofi" },
+    blur         = true,
+    ignore_alpha = 0,
+})
+
 hl.layer_rule({
     match        = { namespace = "quickshell-bar" },
     blur         = true,

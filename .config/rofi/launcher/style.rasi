@@ -1,340 +1,138 @@
-/**
- *
- * Author : Aditya Shakya (adi1090x)
- * Edited by : nurti (nurt1-creator) 
- *
- **/
+/*
+ * App launcher (Super+A) and window switcher.
+ * Minimal tinted glass: colors come from the wallpaper via matugen,
+ * Hyprland blurs everything behind the window.
+ */
 
-/*****----- Configuration -----*****/
 configuration {
-	modi:                       "drun,run,filebrowser,window";
-    show-icons:                 true;
-    display-drun:               " Apps";
-    display-run:                " Run";
-    display-filebrowser:        " Files";
-    display-window:             " Windows";
-	drun-display-format:        "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
-	window-format:              "{w} · {c} · {t}";
+    modi:                "drun,window";
+    show-icons:          true;
+    drun-display-format: "{name}";
+    window-format:       "{t}";
+    display-drun:        "Apps";
+    display-window:      "Windows";
 }
 
-/*****----- Global Properties -----*****/
-@import                          "shared/colors.rasi"
-@import                          "shared/fonts.rasi"
+@import "~/.config/rofi/colors/matugen.rasi"
 
 * {
-    border-colour:               var(selected);
-    handle-colour:               var(selected);
-    background-colour:           var(background);
-    foreground-colour:           var(foreground);
-    alternate-background:        var(background-alt);
-    normal-background:           var(background);
-    normal-foreground:           var(foreground);
-    urgent-background:           var(urgent);
-    urgent-foreground:           var(background);
-    active-background:           var(active);
-    active-foreground:           var(background);
-    selected-normal-background:  var(selected);
-    selected-normal-foreground:  var(background);
-    selected-urgent-background:  var(active);
-    selected-urgent-foreground:  var(background);
-    selected-active-background:  var(urgent);
-    selected-active-foreground:  var(background);
-    alternate-normal-background: var(background);
-    alternate-normal-foreground: var(foreground);
-    alternate-urgent-background: var(urgent);
-    alternate-urgent-foreground: var(background);
-    alternate-active-background: var(active);
-    alternate-active-foreground: var(background);
-
-    /* For Screens with 1920x1080 resolution */
-    box-spacing:                 20px;
-    list-padding:                8px;
-    element-padding:             15px;
-    element-radius:              8px;
-    element-spacing:             15px;
-
-    /* For Screens with 1366x768 resolution */
-    /*
-    box-spacing:                 20px;
-    list-padding:                4px;
-    element-padding:             10px;
-    element-radius:              6px;
-    element-spacing:             10px;
-    */
-    /* Use this as reference and create for your screen resolution */
+    font:             "JetBrains Mono Bold 11";
+    background-color: transparent;
+    text-color:       @foreground;
 }
 
-/*****----- Main Window -----*****/
 window {
-    /* properties for window widget */
-    transparency:                "real";
-    location:                    center;
-    anchor:                      center;
-    fullscreen:                  false;
-    width:                       800px;
-    height:                      600px;
-    x-offset:                    0px;
-    y-offset:                    0px;
-
-    /* properties for all widgets */
-    enabled:                     true;
-    margin:                      0px;
-    padding:                     0px;
-    border:                      2px solid;
-    border-radius:               12px;
-    cursor:                      "default";
-    /* Backgroud Colors */
-    background-color:            @background-colour;
-    /* Backgroud Image */
-    //background-image:          url("/path/to/image.png", none);
-    /* Simple Linear Gradient */
-    //background-image:          linear-gradient(red, orange, pink, purple);
-    /* Directional Linear Gradient */
-    //background-image:          linear-gradient(to bottom, pink, yellow, magenta);
-    /* Angle Linear Gradient */
-    //background-image:          linear-gradient(45, cyan, purple, indigo);
+    width:            560px;
+    location:         center;
+    anchor:           center;
+    border:           1px solid;
+    border-color:     @glass-border;
+    border-radius:    20px;
+    background-color: @glass;
+    transparency:     "real";
 }
 
-/*****----- Main Box -----*****/
 mainbox {
-    enabled:                     true;
-    spacing:                     @box-spacing;
-    margin:                      0px;
-    padding:                     20px;
-    border:                      0px solid;
-    border-radius:               0px 0px 0px 0px;
-    border-color:                @border-colour;
-    background-color:            transparent;
-    children:                    [ "inputbar", "message", "custombox" ];
+    padding:  14px;
+    spacing:  12px;
+    children: [ "inputbar", "listview" ];
 }
 
-/*****----- A Custom Box -----*****/
-custombox {
-    spacing:                     @box-spacing;
-    background-color:            @background-colour;
-    text-color:                  @foreground-colour;
-    orientation:                 horizontal;
-    children:                    [ "mode-switcher", "listview" ];
-}
-
-/*****----- Inputbar -----*****/
+/* ---------- Search ---------- */
 inputbar {
-    enabled:                     true;
-    spacing:                     0px;
-    margin:                      0px;
-    padding:                     0px;
-    border:                      0px solid;
-    border-radius:               @element-radius;
-    border-color:                @border-colour;
-    background-color:            transparent;
-    text-color:                  @foreground-colour;
-    children:                    [ "textbox-prompt-colon", "entry" ];
+    padding:          12px 16px;
+    spacing:          12px;
+    border-radius:    14px;
+    background-color: @glass-field;
+    children:         [ "textbox-search", "entry" ];
 }
 
-prompt {
-    enabled:                     true;
-    padding:                     @element-padding;
-    background-color:            inherit;
-    text-color:                  inherit;
+textbox-search {
+    expand:         false;
+    str:            "search";
+    font:           "Material Symbols Rounded 15";
+    text-color:     @selected;
+    vertical-align: 0.5;
 }
-textbox-prompt-colon {
-    enabled:                     true;
-    expand:                      false;
-    padding:                     @element-padding;
-    str:                         "";
-    border:                      0px solid;
-    border-radius:               @element-radius;
-    border-color:                @border-colour;
-    background-color:            @alternate-background;
-    text-color:                  @foreground-colour;
-}
+
 entry {
-    enabled:                     true;
-    expand:                      true;
-    padding:                     @element-padding;
-    background-color:            inherit;
-    text-color:                  inherit;
-    cursor:                      text;
-    placeholder:                 "Search...";
-    placeholder-color:           inherit;
-}
-num-filtered-rows {
-    enabled:                     true;
-    expand:                      false;
-    background-color:            inherit;
-    text-color:                  inherit;
-}
-textbox-num-sep {
-    enabled:                     true;
-    expand:                      false;
-    str:                         "/";
-    background-color:            inherit;
-    text-color:                  inherit;
-}
-num-rows {
-    enabled:                     true;
-    expand:                      false;
-    background-color:            inherit;
-    text-color:                  inherit;
-}
-case-indicator {
-    enabled:                     true;
-    background-color:            inherit;
-    text-color:                  inherit;
+    placeholder:       "Search";
+    placeholder-color: @foreground-dim;
+    cursor:            text;
+    vertical-align:    0.5;
 }
 
-/*****----- Listview -----*****/
+/* ---------- List ---------- */
 listview {
-    enabled:                     true;
-    columns:                     1;
-    lines:                       10;
-    cycle:                       true;
-    dynamic:                     true;
-    scrollbar:                   true;
-    layout:                      vertical;
-    reverse:                     false;
-    fixed-height:                true;
-    fixed-columns:               true;
-    
-    spacing:                     @box-spacing;
-    margin:                      0px;
-    padding:                     0px;
-    border:                      0px solid;
-    border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            transparent;
-    text-color:                  @foreground-colour;
-    cursor:                      "default";
-}
-scrollbar {
-    handle-width:                8px ;
-    handle-color:                @handle-colour;
-    border-radius:               @element-radius;
-    background-color:            @alternate-background;
+    lines:        7;
+    columns:      1;
+    spacing:      4px;
+    cycle:        true;
+    dynamic:      true;
+    scrollbar:    false;
+    fixed-height: true;
 }
 
-/*****----- Elements -----*****/
 element {
-    enabled:                     true;
-    spacing:                     @element-spacing;
-    margin:                      0px;
-    padding:                     @list-padding;
-    border:                      0px solid;
-    border-radius:               @element-radius;
-    border-color:                @border-colour;
-    background-color:            transparent;
-    text-color:                  @foreground-colour;
-    cursor:                      pointer;
+    padding:       9px 12px;
+    spacing:       14px;
+    border-radius: 12px;
+    cursor:        pointer;
 }
-element normal.normal {
-    background-color:            var(normal-background);
-    text-color:                  var(normal-foreground);
-}
-element normal.urgent {
-    background-color:            var(urgent-background);
-    text-color:                  var(urgent-foreground);
-}
-element normal.active {
-    background-color:            var(active-background);
-    text-color:                  var(active-foreground);
-}
-element selected.normal {
-    background-color:            var(selected-normal-background);
-    text-color:                  var(selected-normal-foreground);
-}
-element selected.urgent {
-    background-color:            var(selected-urgent-background);
-    text-color:                  var(selected-urgent-foreground);
-}
-element selected.active {
-    background-color:            var(selected-active-background);
-    text-color:                  var(selected-active-foreground);
-}
+
+element normal.normal,
 element alternate.normal {
-    background-color:            var(alternate-normal-background);
-    text-color:                  var(alternate-normal-foreground);
+    background-color: transparent;
+    text-color:       @foreground;
 }
-element alternate.urgent {
-    background-color:            var(alternate-urgent-background);
-    text-color:                  var(alternate-urgent-foreground);
+
+element selected.normal {
+    background-color: @glass-selected;
+    text-color:       @selected;
 }
+
+element normal.active,
 element alternate.active {
-    background-color:            var(alternate-active-background);
-    text-color:                  var(alternate-active-foreground);
+    text-color: @active;
 }
+
+element selected.active {
+    background-color: @glass-selected;
+    text-color:       @active;
+}
+
+element normal.urgent,
+element alternate.urgent,
+element selected.urgent {
+    text-color: @urgent;
+}
+
 element-icon {
-    background-color:            transparent;
-    text-color:                  inherit;
-    size:                        32px;
-    cursor:                      inherit;
+    size:   28px;
+    cursor: inherit;
 }
+
 element-text {
-    background-color:            transparent;
-    text-color:                  inherit;
-    highlight:                   inherit;
-    cursor:                      inherit;
-    vertical-align:              0.5;
-    horizontal-align:            0.0;
+    text-color:     inherit;
+    vertical-align: 0.5;
+    cursor:         inherit;
+    highlight:      none;
 }
 
-/*****----- Mode Switcher -----*****/
-mode-switcher{
-    enabled:                     true;
-    orientation:                 vertical;
-    spacing:                     @box-spacing;
-    margin:                      0px;
-    padding:                     0px;
-    border:                      0px solid;
-    border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            transparent;
-    text-color:                  @foreground-colour;
-}
-button {
-    padding:                     @element-padding;
-    width:                       125px;
-    border:                      0px solid;
-    border-radius:               @element-radius;
-    border-color:                @border-colour;
-    background-color:            @alternate-background;
-    text-color:                  inherit;
-    cursor:                      pointer;
-}
-button selected {
-    background-color:            var(selected-normal-background);
-    text-color:                  var(selected-normal-foreground);
-}
-
-/*****----- Message -----*****/
+/* ---------- Messages ---------- */
 message {
-    enabled:                     true;
-    margin:                      0px;
-    padding:                     0px;
-    border:                      0px solid;
-    border-radius:               0px 0px 0px 0px;
-    border-color:                @border-colour;
-    background-color:            transparent;
-    text-color:                  @foreground-colour;
+    padding:          10px 14px;
+    border-radius:    12px;
+    background-color: @glass-field;
 }
+
 textbox {
-    padding:                     @element-padding;
-    border:                      0px solid;
-    border-radius:               @element-radius;
-    border-color:                @border-colour;
-    background-color:            @alternate-background;
-    text-color:                  @foreground-colour;
-    vertical-align:              0.5;
-    horizontal-align:            0.0;
-    highlight:                   none;
-    placeholder-color:           @foreground-colour;
-    blink:                       true;
-    markup:                      true;
+    text-color: @foreground;
 }
+
 error-message {
-    padding:                     @element-padding;
-    border:                      0px solid;
-    border-radius:               0px;
-    border-color:                @border-colour;
-    background-color:            @background-colour;
-    text-color:                  @foreground-colour;
+    padding:          14px;
+    border-radius:    20px;
+    background-color: @glass;
+    text-color:       @foreground;
 }
