@@ -4,6 +4,7 @@ import Quickshell
 import "bar"
 import "wallpaper"
 import "notifications"
+import "osd"
 
 ShellRoot {
     // One bar per monitor
@@ -18,4 +19,7 @@ ShellRoot {
     // Notifications: popups under the bar + floating notification center
     Popups {}
     Center {}
+
+    // Keyboard layout OSD under the bar
+    LayoutOsd {}
 }

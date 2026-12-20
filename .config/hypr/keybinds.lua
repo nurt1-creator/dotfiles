@@ -36,7 +36,8 @@ hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("$HOME/.config/rofi/clipboard/clipboa
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(ide))
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
 hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(window))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("~/.config/hypr/Scripts/layout.sh"))
+-- Switch keyboard layout; Quickshell shows the layout OSD
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
 
 -- Focus
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
