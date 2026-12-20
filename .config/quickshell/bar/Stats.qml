@@ -1,37 +1,29 @@
-// CPU, температура, память, диск.
+// Мониторинг системы: CPU, память, диск, температура. Один на весь бар.
+pragma Singleton
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 
-RowLayout {
+Singleton {
     id: root
-    spacing: 0
-
     property int cpu: 0
     property int temp: 0
     property real memGb: 0
+    property real memTotalGb: 0
     property int memPct: 0
-    property string disk: "–"
+    property int diskPct: 0
+    property string diskText: ""
     property string tempPath: ""
 
+    // Есть ли что-то тревожное (подсвечиваем иконку мониторинга)
+    readonly property bool warning: cpu >= 90 || memPct >= 90 || temp >= 80 || diskPct >= 90
+
     property var _prev: null
-
-    function level(v, warn, crit) {
-        return v >= crit ? Theme.error : v >= warn ? Theme.primary : Theme.text
-    }
-
-    Module { icon: "memory";            text: root.cpu + "%";  textColor: root.level(root.cpu, 70, 90) }
-    Module { icon: "device_thermostat"; text: root.temp + "°C"; textColor: root.level(root.temp, 70, 80) }
-    Module { icon: "memory_alt";        text: root.memGb.toFixed(1) + "Gb"; textColor: root.level(root.memPct, 75, 90) }
-    Module { icon: "hard_drive";        text: root.disk
-             onClicked: Quickshell.execDetached(["dolphin", Quickshell.env("HOME")]) }
 
     FileView { id: stat; path: "/proc/stat" }
     FileView { id: mem;  path: "/proc/meminfo" }
     FileView { id: tempFile; path: root.tempPath }
 
-    // Каждую секунду: CPU, память, температура
     Timer {
         interval: 1000; running: true; repeat: true; triggeredOnStart: true
         onTriggered: {
@@ -51,6 +43,7 @@ RowLayout {
             }
             const used = m.MemTotal - m.MemAvailable
             root.memGb = used / 1048576
+            root.memTotalGb = m.MemTotal / 1048576
             root.memPct = Math.round(100 * used / m.MemTotal)
 
             if (root.tempPath) root.temp = Math.round(parseInt(tempFile.text()) / 1000)
@@ -64,11 +57,17 @@ RowLayout {
         stdout: StdioCollector { onStreamFinished: root.tempPath = text.trim() }
     }
 
-    // Диск раз в минуту
+    // Диск раз в минуту: "<процент> <занято> <всего>"
     Process {
         id: df
-        command: ["df", "--output=pcent", "/"]
-        stdout: StdioCollector { onStreamFinished: root.disk = text.trim().split("\n").pop().trim() }
+        command: ["sh", "-c", "df -h --output=pcent,used,size / | tail -1"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const p = text.trim().split(/\s+/)
+                root.diskPct = parseInt(p[0]) || 0
+                root.diskText = p[1] + " / " + p[2]
+            }
+        }
     }
     Timer { interval: 60000; running: true; repeat: true; triggeredOnStart: true; onTriggered: df.running = true }
 }

@@ -16,19 +16,20 @@ Singleton {
     readonly property color text:        c.onSurface ?? "#dde4e2"
     readonly property color textDim:     c.onSurfaceVariant ?? "#bec9c7"
     readonly property color outline:     c.outline ?? "#889392"
+    readonly property color outlineVariant: c.outlineVariant ?? "#3f4948"
     readonly property color error:       c.error ?? "#ffb4ab"
 
-    // Размеры (повторяют старый Waybar)
-    readonly property int barHeight: 36
-    readonly property int marginTop: 6
-    readonly property int marginSide: 100
-    readonly property int radius: 8
-    readonly property int islandHeight: 26
-    readonly property int pad: 10
+    // Размеры
+    readonly property int pillHeight: 40     // высота островка
+    readonly property int marginTop: 6       // отступ от верха экрана
+    readonly property int gap: 6             // зазор между окнами и баром
+    readonly property int radius: 14         // скругление панелей
+    readonly property int pad: 8
 
     readonly property string font: "JetBrains Mono"
     readonly property string iconFont: "Material Symbols Rounded"
     readonly property int fontSize: 13
+    readonly property int clockSize: 17
     readonly property int iconSize: 17
     readonly property int anim: 250   // длительность анимаций, мс
 

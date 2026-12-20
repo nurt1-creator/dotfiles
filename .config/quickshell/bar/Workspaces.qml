@@ -1,12 +1,18 @@
-// Воркспейсы 1–6 (всегда видны). Активный — широкая «таблетка» с иконкой Arch.
+// Рабочие столы: 5 точек всегда, дальше (6, 7…) появляются, когда на них зашли.
+// Активный — вытянутая «таблетка» акцентного цвета.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Hyprland
 
-Island {
+RowLayout {
     id: root
-    spacing: 6
-    readonly property int count: 6
+    spacing: 7
+    Layout.leftMargin: 6
+    Layout.rightMargin: 4
+
+    readonly property int base: 5
+    readonly property int count: Math.max(base, Hyprland.focusedWorkspace?.id ?? 0,
+        ...Hyprland.workspaces.values.filter(w => w.id > 0 && w.toplevels.values.length > 0).map(w => w.id))
 
     Repeater {
         model: root.count
@@ -21,27 +27,25 @@ Island {
             readonly property bool urgent: hw?.urgent ?? false
 
             Layout.alignment: Qt.AlignVCenter
-            implicitWidth: active ? 34 : 18
-            implicitHeight: 18
-            radius: 9
+            implicitWidth: active ? 22 : 7
+            implicitHeight: 7
+            radius: 3.5
             color: active ? Theme.primary
                  : urgent ? Theme.error
-                 : hover.hovered ? Qt.alpha(Theme.primary, 0.3) : "transparent"
+                 : hover.hovered ? Theme.text
+                 : occupied ? Theme.textDim
+                 : Theme.outlineVariant
 
             Behavior on implicitWidth { NumberAnimation { duration: Theme.anim; easing.type: Easing.OutBack } }
             Behavior on color { ColorAnimation { duration: Theme.anim } }
 
-            Text {
+            // Увеличенная зона клика, чтобы не целиться в 7 пикселей
+            Item {
                 anchors.centerIn: parent
-                text: ws.active ? "󰣇" : "●"
-                font.family: "CaskaydiaCove Nerd Font"
-                font.pixelSize: ws.active ? 14 : (ws.occupied ? 10 : 7)
-                color: ws.active ? Theme.onPrimary : ws.occupied ? Theme.text : Theme.outline
-                Behavior on color { ColorAnimation { duration: Theme.anim } }
+                width: parent.width + 7; height: 24
+                HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
+                TapHandler { onTapped: Hyprland.dispatch("hl.dsp.focus({ workspace = " + ws.wsId + " })") }
             }
-
-            HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
-            TapHandler { onTapped: Hyprland.dispatch("hl.dsp.focus({ workspace = " + ws.wsId + " })") }
         }
     }
 }

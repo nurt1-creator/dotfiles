@@ -11,6 +11,8 @@ Item {
     property string iconFamily: Theme.iconFont
     property int iconSize: Theme.iconSize
 
+    readonly property bool hovered: mouse.containsMouse
+
     signal clicked()
     signal rightClicked()
     signal middleClicked()
@@ -18,11 +20,11 @@ Item {
     signal scrolledDown()
 
     implicitWidth: row.implicitWidth + Theme.pad * 2
-    implicitHeight: Theme.islandHeight
-    Layout.fillHeight: true
+    implicitHeight: 30
 
     RowLayout {
         id: row
+        z: 1
         anchors.centerIn: parent
         spacing: 6
 
@@ -45,8 +47,19 @@ Item {
         }
     }
 
-    MouseArea {
+    // Подсветка при наведении
+    Rectangle {
         anchors.fill: parent
+        radius: height / 2
+        color: Theme.text
+        opacity: root.hovered ? 0.08 : 0
+        Behavior on opacity { NumberAnimation { duration: Theme.anim } }
+    }
+
+    MouseArea {
+        id: mouse
+        anchors.fill: parent
+        hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
         cursorShape: Qt.PointingHandCursor
         onClicked: m => {

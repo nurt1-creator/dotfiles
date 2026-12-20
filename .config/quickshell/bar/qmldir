@@ -1,14 +1,11 @@
 singleton Theme 1.0 Theme.qml
+singleton Stats 1.0 Stats.qml
 Bar 1.0 Bar.qml
 Clock 1.0 Clock.qml
-Island 1.0 Island.qml
-Language 1.0 Language.qml
+Divider 1.0 Divider.qml
 Module 1.0 Module.qml
-Network 1.0 Network.qml
 Notifications 1.0 Notifications.qml
-Power 1.0 Power.qml
-SysStats 1.0 SysStats.qml
+StatsPanel 1.0 StatsPanel.qml
 Tray 1.0 Tray.qml
 Volume 1.0 Volume.qml
-WindowTitle 1.0 WindowTitle.qml
 Workspaces 1.0 Workspaces.qml
