@@ -69,6 +69,7 @@ PanelWindow {
                     id: right
                     anchors.centerIn: parent
                     spacing: 2
+                    Privacy {}
                     Volume {}
                     Notifications {}
                     Module {
