@@ -109,25 +109,33 @@ hl.config({
     },
 })
 
+-- Animations: same feel as the Quickshell widgets. Windows pop in with a
+-- slight overshoot (like the cards sliding out of the bar), close with a
+-- quick shrink and fade; workspaces slide with a fade. No rotating border
+-- gradient: there is only one accent color.
+
 -- Curves
-hl.curve("myBezier", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
-hl.curve("linear",   { type = "bezier", points = { { 0.0, 0.0 },  { 1.0, 1.0 } } })
-hl.curve("wind",     { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.0 } } })
-hl.curve("winIn",    { type = "bezier", points = { { 0.1, 1.1 },  { 0.1, 1.0 } } })
-hl.curve("winOut",   { type = "bezier", points = { { 0.3, -0.3 }, { 0.0, 1.0 } } })
+hl.curve("smooth", { type = "bezier", points = { { 0.22, 1.0 }, { 0.36, 1.0 } } })   -- ease-out quint
+hl.curve("pop",    { type = "bezier", points = { { 0.34, 1.32 }, { 0.64, 1.0 } } })  -- gentle overshoot
+hl.curve("exit",   { type = "bezier", points = { { 0.55, 0.0 }, { 1.0, 0.45 } } })   -- ease-in
+hl.curve("linear", { type = "bezier", points = { { 0.0, 0.0 }, { 1.0, 1.0 } } })
 
--- Animations
-hl.animation({ leaf = "windows",    enabled = true, speed = 4, bezier = "wind",   style = "slide" })
-hl.animation({ leaf = "windowsIn",  enabled = true, speed = 4, bezier = "winIn",  style = "slide" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 4, bezier = "winOut", style = "slide" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "wind",  style = "slide" })
+-- Windows
+hl.animation({ leaf = "windowsIn",   enabled = true, speed = 4,   bezier = "pop",    style = "popin 88%" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 2.5, bezier = "exit",   style = "popin 92%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 4,   bezier = "smooth" })
 
-hl.animation({ leaf = "border",      enabled = true, speed = 3, bezier = "linear" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 8, bezier = "linear", style = "loop" })
+-- Fades and borders
+hl.animation({ leaf = "fadeIn",     enabled = true, speed = 3,   bezier = "smooth" })
+hl.animation({ leaf = "fadeOut",    enabled = true, speed = 2.5, bezier = "exit" })
+hl.animation({ leaf = "fadeSwitch", enabled = true, speed = 4,   bezier = "smooth" })
+hl.animation({ leaf = "border",     enabled = true, speed = 4,   bezier = "smooth" })
+hl.animation({ leaf = "borderangle", enabled = false })
 
-hl.animation({ leaf = "fade",    enabled = true, speed = 4, bezier = "wind" })
-hl.animation({ leaf = "fadeIn",  enabled = true, speed = 4, bezier = "winIn" })
-hl.animation({ leaf = "fadeOut", enabled = true, speed = 4, bezier = "winOut" })
+-- Layers (rofi; Quickshell animates its own windows)
+hl.animation({ leaf = "layersIn",  enabled = true, speed = 3,   bezier = "smooth", style = "fade" })
+hl.animation({ leaf = "layersOut", enabled = true, speed = 2.5, bezier = "exit",   style = "fade" })
 
-hl.animation({ leaf = "workspaces",       enabled = true, speed = 4, bezier = "wind", style = "slide" })
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3, bezier = "wind", style = "slidevert" })
+-- Workspaces
+hl.animation({ leaf = "workspaces",       enabled = true, speed = 4, bezier = "smooth", style = "slidefade 15%" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4, bezier = "smooth", style = "slidefadevert 15%" })
