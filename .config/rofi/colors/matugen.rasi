@@ -1,10 +1,10 @@
 /* Сгенерировано matugen из обоев — не редактировать вручную. */
 * {
-    background:     #19120c;
-    background-alt: #312822;
-    foreground:     #efe0d5;
-    selected:       #feb877;
-    active:         #c2cb98;
+    background:     #0e1514;
+    background-alt: #252b2b;
+    foreground:     #dde4e3;
+    selected:       #80d5d3;
+    active:         #b0cccb;
     urgent:         #ffb4ab;
-    outline:        #51443a;
+    outline:        #3f4948;
 }
