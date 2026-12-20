@@ -19,7 +19,7 @@ selected=$(printf "$entries" | rofi -dmenu \
 if [ -n "$selected" ]; then
     full_path="$folder/$selected"
    
-    swww img "$full_path" \
+    awww img "$full_path" \
         --transition-type wave \
         --transition-step 120 \
         --transition-fps 144 \

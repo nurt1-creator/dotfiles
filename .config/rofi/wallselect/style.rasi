@@ -50,7 +50,12 @@ configuration {
     list-padding:                8px;
     element-padding:             15px;
     element-radius:              8px;
-    element-spacing:             15px;
+    element-spacing:             10px;
+
+    /* Размеры карточек с обоями */
+    preview-size:                220px;   /* размер превью */
+    preview-columns:             4;       /* сколько обоев в одном ряду */
+    preview-rows:                1;       /* 1 = один горизонтальный ряд, 2 = сетка */
 }
 
 /*****----- Main Window -----*****/
@@ -59,8 +64,7 @@ window {
     location:                    center;
     anchor:                      center;
     fullscreen:                  false;
-    width:                       800px;
-    height:                      600px;
+    width:                       1100px;
     x-offset:                    0px;
     y-offset:                    0px;
 
@@ -131,16 +135,16 @@ entry {
 /*****----- Listview -----*****/
 listview {
     enabled:                     true;
-    columns:                     1;
-    lines:                       10;
+    columns:                     @preview-columns;
+    lines:                       @preview-rows;
     cycle:                       true;
     dynamic:                     true;
-    scrollbar:                   true;
+    scrollbar:                   false;
     layout:                      vertical;
     reverse:                     false;
     fixed-height:                true;
     fixed-columns:               true;
-    
+
     spacing:                     @box-spacing;
     margin:                      0px;
     padding:                     0px;
@@ -169,6 +173,7 @@ element {
     border-color:                @border-colour;
     background-color:            transparent;
     text-color:                  @foreground-colour;
+    orientation:                 vertical;   /* иконка сверху, название снизу */
     cursor:                      pointer;
 }
 element normal.normal {
@@ -210,7 +215,9 @@ element alternate.active {
 element-icon {
     background-color:            transparent;
     text-color:                  inherit;
-    size:                        32px;
+    size:                        @preview-size;
+    horizontal-align:            0.5;
+    vertical-align:              0.5;
     cursor:                      inherit;
 }
 element-text {
@@ -219,5 +226,5 @@ element-text {
     highlight:                   inherit;
     cursor:                      inherit;
     vertical-align:              0.5;
-    horizontal-align:            0.0;
+    horizontal-align:            0.5;
 }

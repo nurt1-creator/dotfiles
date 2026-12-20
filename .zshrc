@@ -73,7 +73,8 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
-
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -107,3 +108,5 @@ unalias ls 2>/dev/null
 alias ls='lsd'
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
+fastfetch
+export PATH="$HOME/.local/bin:$PATH"

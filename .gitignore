@@ -13,3 +13,16 @@ __pycache__/
 *.lock
 *.tmp
 *.git
+
+# Секреты — никогда не коммитить
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*secret*
+*token*
+*credentials*
+.netrc
+*.7z
