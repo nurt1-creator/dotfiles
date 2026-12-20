@@ -3,3 +3,5 @@ Tile 1.0 Tile.qml
 VolumeRow 1.0 VolumeRow.qml
 DeviceList 1.0 DeviceList.qml
 IconBtn 1.0 IconBtn.qml
+singleton NightLight 1.0 NightLight.qml
+NightRow 1.0 NightRow.qml

@@ -180,6 +180,20 @@ PanelWindow {
                     clickable: !!root.source?.audio
                     onClicked: root.source.audio.muted = !root.source.audio.muted
                 }
+                Tile {
+                    icon: "nightlight"
+                    title: "Night light"
+                    subtitle: NightLight.enabled ? NightLight.temperature + " K"
+                        : NightLight.auto ? "Auto " + NightLight.scheduleText : "Off"
+                    active: NightLight.enabled
+                    onClicked: NightLight.toggle()
+                }
+            }
+
+            // Warmth and schedule, while night light is on
+            NightRow {
+                Layout.fillWidth: true
+                visible: NightLight.enabled
             }
 
             // ---------- Volume ----------
