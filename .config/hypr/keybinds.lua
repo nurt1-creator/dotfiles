@@ -30,7 +30,7 @@ hl.bind(mainMod .. " + BackSpace", hl.dsp.exec_cmd("$HOME/.config/rofi/powermenu
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("$HOME/.config/hypr/Scripts/reload_bar.sh"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("$HOME/.config/rofi/screenshot/screenshot.sh"))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("$HOME/.config/rofi/mplayer/mplayer.sh"))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("swaylock"))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call notifications toggle"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("$HOME/.config/rofi/clipboard/clipboard-launcher.sh"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(ide))

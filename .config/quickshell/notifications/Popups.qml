@@ -61,18 +61,24 @@ PanelWindow {
             readonly property int timeout: {
                 if (!n) return 5000
                 if (critical) return 0
-                if (n.expireTimeout > 0) return n.expireTimeout * 1000
+                if (n.expireTimeout > 0) return n.expireTimeout   // already in milliseconds
                 return n.urgency === NotificationUrgency.Low ? 3000 : 5000
             }
+            // Hovering extends the popup, but only up to 6 times: after the screen is
+            // locked the hover state can get stuck, and the popup must still go away
+            property int extensions: 0
             Timer {
                 id: hideTimer
                 interval: card.timeout
-                running: card.timeout > 0 && !card.hovered
-                onTriggered: Notifs.hidePopup(card.nid)
+                running: card.timeout > 0
+                onTriggered: {
+                    if (card.hovered && card.extensions < 6) { card.extensions++; restart() }
+                    else Notifs.hidePopup(card.nid)
+                }
             }
             Connections {
                 target: Notifs
-                function onUpdated(id) { if (id === card.nid) hideTimer.restart() }
+                function onUpdated(id) { if (id === card.nid) { card.extensions = 0; hideTimer.restart() } }
             }
         }
     }

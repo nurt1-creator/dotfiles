@@ -30,3 +30,7 @@ post_hook   = "hyprctl reload >/dev/null 2>&1; true"
 [templates.quickshell]
 input_path  = "~/.config/matugen/templates/quickshell.json"
 output_path = "~/.config/quickshell/colors.json"
+
+[templates.hyprlock]
+input_path  = "~/.config/matugen/templates/hyprlock-colors.conf"
+output_path = "~/.config/hypr/hyprlock-colors.conf"

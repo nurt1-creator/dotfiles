@@ -34,7 +34,7 @@ confirm() {
 }
 
 lock_screen() {
-    pidof swaylock >/dev/null || swaylock -f
+    pidof hyprlock >/dev/null || { setsid -f hyprlock >/dev/null 2>&1; }
 }
 
 case "$(choose "$header" "$lock" "$suspend" "$logout" "$reboot" "$shutdown")" in
