@@ -7,6 +7,7 @@ import "notifications"
 import "osd"
 import "cheatsheet"
 import "music"
+import "quicksettings"
 
 ShellRoot {
     // One bar per monitor
@@ -31,4 +32,7 @@ ShellRoot {
 
     // Music widget (Super + M)
     Music {}
+
+    // Quick settings (click the volume in the bar, or Super + P)
+    QuickSettings {}
 }

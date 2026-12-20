@@ -51,6 +51,7 @@ bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"), { descrip
 bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call notifications toggle"), { description = "Menus: Notification center" })
 bind(mainMod .. " + V", hl.dsp.exec_cmd("$HOME/.config/rofi/clipboard/clipboard-launcher.sh"), { description = "Menus: Clipboard history" })
 bind(mainMod .. " + C", hl.dsp.exec_cmd(ide), { description = "Apps: Code editor" })
+bind(mainMod .. " + P", hl.dsp.exec_cmd("qs ipc call quicksettings toggle"), { description = "Menus: Quick settings" })
 bind(mainMod .. " + I", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"), { description = "Menus: Wallpaper picker" })
 bind(mainMod .. " + TAB", hl.dsp.exec_cmd(window), { description = "Menus: Window switcher" })
 -- Switch keyboard layout; Quickshell shows the layout OSD

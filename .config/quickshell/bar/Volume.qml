@@ -1,4 +1,5 @@
-// Volume. Scroll: +/-5% (with a notification), click: mute, right click: pavucontrol.
+// Volume. Click: quick settings, right click: mute, middle click: pavucontrol,
+// scroll: +/-5%.
 import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire
@@ -16,8 +17,9 @@ Module {
     iconColor: muted ? Theme.outline : Theme.primary
     text: muted ? "" : vol + "%"
 
-    onClicked: if (sink?.audio) sink.audio.muted = !sink.audio.muted
-    onRightClicked: Quickshell.execDetached(["pavucontrol"])
+    onClicked: Quickshell.execDetached(["qs", "ipc", "call", "quicksettings", "toggle"])
+    onRightClicked: if (sink?.audio) sink.audio.muted = !sink.audio.muted
+    onMiddleClicked: Quickshell.execDetached(["pavucontrol"])
     onScrolledUp: Quickshell.execDetached([script, "up"])
     onScrolledDown: Quickshell.execDetached([script, "down"])
 }

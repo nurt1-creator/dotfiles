@@ -32,6 +32,13 @@ hl.layer_rule({
     ignore_alpha = 0.1,
 })
 
+-- Quickshell quick settings
+hl.layer_rule({
+    match        = { namespace = "quickshell-quicksettings" },
+    blur         = true,
+    ignore_alpha = 0.1,
+})
+
 -- Quickshell music widget
 hl.layer_rule({
     match        = { namespace = "quickshell-music" },
