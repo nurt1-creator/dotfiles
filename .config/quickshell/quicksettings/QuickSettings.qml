@@ -190,11 +190,8 @@ PanelWindow {
                 }
             }
 
-            // Warmth and schedule, while night light is on
-            NightRow {
-                Layout.fillWidth: true
-                visible: NightLight.enabled
-            }
+            // Night light: warmth (while on) and the schedule
+            NightRow { Layout.fillWidth: true }
 
             // ---------- Volume ----------
             VolumeRow {

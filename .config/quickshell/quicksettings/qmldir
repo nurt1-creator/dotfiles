@@ -5,3 +5,4 @@ DeviceList 1.0 DeviceList.qml
 IconBtn 1.0 IconBtn.qml
 singleton NightLight 1.0 NightLight.qml
 NightRow 1.0 NightRow.qml
+TimeChip 1.0 TimeChip.qml

@@ -1,10 +1,16 @@
-// Night light settings, shown while it is on: warmth slider + schedule toggle
+// Night light settings: warmth slider (while it is on) and the schedule
+// (Auto on/off, start and end time; arrows or scroll move by 15 minutes)
 import QtQuick
 import QtQuick.Layouts
 import "../bar"
 
+ColumnLayout {
+    spacing: 6
+
 RowLayout {
     id: row
+    Layout.fillWidth: true
+    visible: NightLight.enabled
     spacing: 8
 
     IconBtn { icon: "thermostat"; accent: true }
@@ -57,6 +63,12 @@ RowLayout {
         font.family: Theme.font; font.pixelSize: 12; font.bold: true
         color: Theme.text
     }
+}
+
+// Schedule: Auto  from [20:00] to [07:00]
+RowLayout {
+    Layout.fillWidth: true
+    spacing: 8
 
     // Schedule on/off
     Rectangle {
@@ -84,4 +96,20 @@ RowLayout {
         HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
         TapHandler { onTapped: NightLight.setAuto(!NightLight.auto) }
     }
+
+    Item { Layout.fillWidth: true }
+
+    Text {
+        text: "from"
+        font.family: Theme.font; font.pixelSize: 11
+        color: Theme.textDim
+    }
+    TimeChip { which: "start"; minutes: NightLight.startMin }
+    Text {
+        text: "to"
+        font.family: Theme.font; font.pixelSize: 11
+        color: Theme.textDim
+    }
+    TimeChip { which: "end"; minutes: NightLight.endMin }
+}
 }
