@@ -1,0 +1,51 @@
+/*
+ * Row of large icon tiles (power menu, screenshot, music controls).
+ * Imports the glass look; entries are "<icon name>\n<label>" with pango markup.
+ * The selected tile is filled with the accent color.
+ */
+
+@import "~/.config/rofi/shared/glass.rasi"
+
+window {
+    width: 640px;
+}
+
+mainbox {
+    children: [ "message", "listview" ];
+}
+
+message {
+    padding: 12px 16px;
+}
+
+textbox {
+    horizontal-align: 0.5;
+}
+
+listview {
+    columns: 5;
+    lines:   1;
+    spacing: 10px;
+}
+
+element {
+    padding:          18px 8px 14px 8px;
+    border-radius:    16px;
+    background-color: @glass-field;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: @glass-field;
+}
+
+element selected.normal,
+element selected.active {
+    background-color: @selected;
+    text-color:       @on-selected;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    font:             "JetBrains Mono Bold 10";
+}

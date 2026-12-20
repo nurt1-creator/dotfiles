@@ -1,12 +1,3 @@
 #!/usr/bin/env bash
-
-## Author : Aditya Shakya (adi1090x)
-## Edited by : nurti (nurt1-creator)
-
-dir="$HOME/.config/rofi/launcher"
-theme='style'
-
-## Run
-rofi \
-    -show drun \
-    -theme ${dir}/${theme}.rasi
+# App launcher (Super+A)
+rofi -show drun -theme "$HOME/.config/rofi/launcher/style.rasi"

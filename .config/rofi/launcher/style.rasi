@@ -1,8 +1,4 @@
-/*
- * App launcher (Super+A) and window switcher.
- * Minimal tinted glass: colors come from the wallpaper via matugen,
- * Hyprland blurs everything behind the window.
- */
+/* App launcher (Super+A) and window switcher. */
 
 configuration {
     modi:                "drun,window";
@@ -13,126 +9,17 @@ configuration {
     display-window:      "Windows";
 }
 
-@import "~/.config/rofi/colors/matugen.rasi"
-
-* {
-    font:             "JetBrains Mono Bold 11";
-    background-color: transparent;
-    text-color:       @foreground;
-}
+@import "~/.config/rofi/shared/glass.rasi"
 
 window {
-    width:            560px;
-    location:         center;
-    anchor:           center;
-    border:           1px solid;
-    border-color:     @glass-border;
-    border-radius:    20px;
-    background-color: @glass;
-    transparency:     "real";
+    width: 560px;
 }
 
 mainbox {
-    padding:  14px;
-    spacing:  12px;
     children: [ "inputbar", "listview" ];
 }
 
-/* ---------- Search ---------- */
-inputbar {
-    padding:          12px 16px;
-    spacing:          12px;
-    border-radius:    14px;
-    background-color: @glass-field;
-    children:         [ "textbox-search", "entry" ];
-}
-
-textbox-search {
-    expand:         false;
-    str:            "search";
-    font:           "Material Symbols Rounded 15";
-    text-color:     @selected;
-    vertical-align: 0.5;
-}
-
-entry {
-    placeholder:       "Search";
-    placeholder-color: @foreground-dim;
-    cursor:            text;
-    vertical-align:    0.5;
-}
-
-/* ---------- List ---------- */
 listview {
-    lines:        7;
-    columns:      1;
-    spacing:      4px;
-    cycle:        true;
-    dynamic:      true;
-    scrollbar:    false;
-    fixed-height: true;
-}
-
-element {
-    padding:       9px 12px;
-    spacing:       14px;
-    border-radius: 12px;
-    cursor:        pointer;
-}
-
-element normal.normal,
-element alternate.normal {
-    background-color: transparent;
-    text-color:       @foreground;
-}
-
-element selected.normal {
-    background-color: @glass-selected;
-    text-color:       @selected;
-}
-
-element normal.active,
-element alternate.active {
-    text-color: @active;
-}
-
-element selected.active {
-    background-color: @glass-selected;
-    text-color:       @active;
-}
-
-element normal.urgent,
-element alternate.urgent,
-element selected.urgent {
-    text-color: @urgent;
-}
-
-element-icon {
-    size:   28px;
-    cursor: inherit;
-}
-
-element-text {
-    text-color:     inherit;
-    vertical-align: 0.5;
-    cursor:         inherit;
-    highlight:      none;
-}
-
-/* ---------- Messages ---------- */
-message {
-    padding:          10px 14px;
-    border-radius:    12px;
-    background-color: @glass-field;
-}
-
-textbox {
-    text-color: @foreground;
-}
-
-error-message {
-    padding:          14px;
-    border-radius:    20px;
-    background-color: @glass;
-    text-color:       @foreground;
+    lines:   7;
+    columns: 1;
 }

@@ -1,94 +1,46 @@
 #!/usr/bin/env bash
+# Power menu (Super+Backspace). Reboot, shut down and log out ask for confirmation.
 
-## Author : Aditya Shakya (adi1090x)
-## Edited by : nurti (nurt1-creator)
+theme="$HOME/.config/rofi/powermenu/style.rasi"
 
-# Current Theme
-dir="$HOME/.config/rofi/powermenu"
-theme='style'
-
-# CMDs
-uptime="`uptime -p | sed -e 's/up //g'`"
-host=`hostname`
-
-# Options
-shutdown=''
-reboot=''
-lock=''
-suspend=''
-logout=''
-yes=''
-no=''
-
-# Rofi CMD
-rofi_cmd() {
-	rofi -dmenu \
-		-p "Uptime: $uptime" \
-		-mesg "Uptime: $uptime" \
-		-theme ${dir}/${theme}.rasi
+# "<icon>\n<label>" — the icon is a Material Symbols ligature, rendered large
+tile() {
+    printf '<span font="Material Symbols Rounded 30">%s</span>\n%s' "$1" "$2"
 }
 
-# Confirmation CMD
-confirm_cmd() {
-	rofi -theme-str 'window {location: center; anchor: center; fullscreen: false; width: 350px;}' \
-		-theme-str 'mainbox {children: [ "message", "listview" ];}' \
-		-theme-str 'listview {columns: 2; lines: 1;}' \
-		-theme-str 'element-text {horizontal-align: 0.5;}' \
-		-theme-str 'textbox {horizontal-align: 0.5;}' \
-		-dmenu \
-		-p 'Confirmation' \
-		-mesg 'Are you Sure?' \
-		-theme ${dir}/${theme}.rasi
+uptime=$(uptime -p | sed 's/^up //')
+header="<b>$USER</b>  ·  up $uptime"
+
+lock=$(tile lock Lock)
+suspend=$(tile bedtime Sleep)
+logout=$(tile logout "Log out")
+reboot=$(tile restart_alt Reboot)
+shutdown=$(tile power_settings_new "Shut down")
+
+
+choose() {
+    local mesg=$1; shift
+    printf '%s\0' "$@" | rofi -dmenu -sep '\0' -eh 4 -markup-rows -i \
+        -mesg "$mesg" -theme "$theme" \
+        -theme-str "listview { columns: $#; }" \
+        -theme-str "window { width: $(( $# * 125 + 30 ))px; }"
 }
 
-# Ask for confirmation
-confirm_exit() {
-	echo -e "$yes\n$no" | confirm_cmd
+confirm() {
+    local yes no
+    yes=$(tile check "$1")
+    no=$(tile close Cancel)
+    [ "$(choose "<b>$1?</b>" "$yes" "$no")" = "$yes" ]
 }
 
-# Pass variables to rofi dmenu
-run_rofi() {
-	echo -e "$lock\n$suspend\n$logout\n$reboot\n$shutdown" | rofi_cmd
+lock_screen() {
+    pidof swaylock >/dev/null || swaylock -f
 }
 
-# Execute Command
-run_cmd() {
-	selected="$(confirm_exit)"
-	if [[ "$selected" == "$yes" ]]; then
-		if [[ $1 == '--shutdown' ]]; then
-			systemctl poweroff
-		elif [[ $1 == '--reboot' ]]; then
-			systemctl reboot
-		elif [[ $1 == '--suspend' ]]; then
-            sleep 0.5s
-            swaylock
-            sleep 0.5s
-			mpc -q pause
-			amixer set Master mute
-			systemctl suspend
-		elif [[ $1 == '--logout' ]]; then
-		    hyprctl dispatch exit
-        fi
-	else
-		exit 0
-	fi
-}
-
-# Actions
-chosen="$(run_rofi)"
-case ${chosen} in
-    $shutdown)
-		run_cmd --shutdown
-        ;;
-    $reboot)
-		run_cmd --reboot
-        ;;
-    $lock)
-        sleep 0.5s && swaylock ;;
-    $suspend)
-		run_cmd --suspend
-        ;;
-    $logout)
-		run_cmd --logout
-        ;;
+case "$(choose "$header" "$lock" "$suspend" "$logout" "$reboot" "$shutdown")" in
+    "$lock")     lock_screen ;;
+    "$suspend")  playerctl -a pause 2>/dev/null; lock_screen; sleep 0.5; systemctl suspend ;;
+    "$logout")   confirm "Log out"   && hyprctl dispatch 'hl.dsp.exit()' ;;
+    "$reboot")   confirm "Reboot"    && systemctl reboot ;;
+    "$shutdown") confirm "Shut down" && systemctl poweroff ;;
 esac
