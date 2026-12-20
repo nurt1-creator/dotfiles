@@ -30,7 +30,7 @@ listview {
 
 element {
     padding:          18px 8px 14px 8px;
-    border-radius:    16px;
+    border-radius:    10px;
     background-color: @glass-field;
 }
 

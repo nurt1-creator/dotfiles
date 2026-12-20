@@ -37,10 +37,10 @@ PanelWindow {
         anchors { top: parent.top; topMargin: Theme.marginTop; horizontalCenter: parent.horizontalCenter }
         implicitWidth: row.implicitWidth + 16
         implicitHeight: Theme.pillHeight
-        radius: height / 2
-        color: Theme.surface
+        radius: Theme.radius
+        color: Theme.glass
         border.width: 1
-        border.color: Theme.outlineVariant
+        border.color: Theme.glassBorder
 
         Behavior on color { ColorAnimation { duration: Theme.anim * 2 } }
         Behavior on border.color { ColorAnimation { duration: Theme.anim * 2 } }

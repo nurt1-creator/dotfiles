@@ -1,313 +1,170 @@
-@import "colors.css";
+/*
+ * swaync: tinted glass, same look as the Quickshell bar and rofi.
+ * Built on top of the default swaync theme; colors come from matugen (colors.css),
+ * Hyprland blurs behind the windows.
+ */
+@import url("file:///etc/xdg/swaync/style.css");
+@import url("colors.css");
+
+:root {
+  --border-radius: 14px;          /* outer radius, same as Hyprland windows */
+  --radius-inner: 10px;           /* inner radius: buttons, fields */
+  --border: 1px solid var(--noti-border-color);
+  --notification-shadow: none;
+  --notification-icon-size: 52px;
+  --font-size-summary: 14px;
+  --font-size-body: 13px;
+}
 
 * {
-  font-family: Cantarell;
+  font-family: "JetBrains Mono", monospace;
 }
 
-.control-center .notification-row:focus,
-.control-center .notification-row:hover {
-  opacity: 1;
-  border-radius: 6px;
-  background: transparent;
-}
-
-.control-center .notification-default-action,
-.control-center .notification-action {
-  background: @noti-bg;
-  border: 1px solid @noti-border-color;
-}
-
-.control-center .notification-default-action,
-.control-center .notification-action {
-  background: @noti-bg;
-  border: 2px solid @noti-border-color;
-}
-
-.control-center .notification-default-action:hover,
-.control-center .notification-action:hover {
-  background: @noti-bg-hover;
-}
-
-.notification-row {
-  outline: green;
-}
-
-.notification {
-  border-radius: 6px;
-  margin: 4px 4px;
+/* ---------- Popup notifications ---------- */
+.notification-row .notification-background .notification {
+  border: var(--border);
+  border-radius: var(--border-radius);
   box-shadow: none;
-  padding: 0;
 }
 
-.notification-content {
-  border: transparent;
-  padding: 1.4rem;
-  border-radius: 6px;
+.notification-row .notification-background .notification.critical {
+  border-color: var(--critical);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  font-weight: bold;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  color: var(--text-dim);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  border-radius: var(--radius-inner);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar progress {
+  background: var(--accent);
+  border-radius: var(--radius-inner);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar trough {
+  background: var(--glass-field);
+  border-radius: var(--radius-inner);
+}
+
+.notification-row .notification-background .notification .notification-action > button {
+  border-radius: var(--radius-inner);
+  background: var(--glass-field);
+}
+
+.notification-row .notification-background .notification .notification-action > button:hover {
+  background: var(--glass-selected);
+  color: var(--accent);
 }
 
 .close-button {
-  background: @floating-noti-close-bg;
-  color: @text-color;
-  text-shadow: none;
-  padding: 0;
-  border-radius: 100%;
-  margin-top: 10px;
-  margin-right: 16px;
-  box-shadow: none;
-  border: none;
-  min-width: 24px;
-  min-height: 24px;
+  border-radius: var(--radius-inner);
 }
 
-.close-button:hover {
-  box-shadow: none;
-  background: @floating-noti-close-bg-hover;
-  transition: all 0.15s ease-in-out;
-  border: none;
-}
-
-.notification-default-action,
-.notification-action {
-  padding: 4px;
-  margin: 0;
-  box-shadow: none;
-  background: @floating-noti-bg;
-  border: 1px solid @floating-noti-border-color;
-  color: @text-color;
-  transition: all 0.15s ease-in-out;
-}
-
-.notification-default-action:hover,
-.notification-action:hover {
-  -gtk-icon-effect: none;
-  background: @floating-noti-bg-hover;
-}
-
-.notification-default-action {
-  border-radius: 6px;
-}
-
-/* When alternative actions are visible */
-.notification-default-action:not(:only-child) {
-  border-bottom-left-radius: 0px;
-  border-bottom-right-radius: 0px;
-}
-
-.notification-action {
-  border-radius: 0px;
-  border-top: none;
-  border-right: none;
-}
-
-/* add bottom border radius to eliminate clipping */
-.notification-action:first-child {
-  border-bottom-left-radius: 6px;
-}
-
-.notification-action:last-child {
-  border-bottom-right-radius: 6px;
-  border-right: 1px solid @floating-noti-border-color;
-}
-
-.inline-reply {
-  margin-top: 8px;
-}
-
-.inline-reply-entry {
-  background: @noti-bg-darker;
-  color: @text-color;
-  caret-color: @text-color;
-  border: 1px solid @noti-border-color;
-  border-radius: 6px;
-}
-
-.inline-reply-button {
-  margin-left: 4px;
-  background: @noti-bg;
-  border: 1px solid @noti-border-color;
-  border-radius: 6px;
-  color: @text-color;
-}
-
-.inline-reply-button:disabled {
-  background: initial;
-  color: @text-color-disabled;
-  border: 1px solid transparent;
-}
-
-.inline-reply-button:hover {
-  background: @noti-bg-hover;
-}
-
-.image {
-}
-
-.body-image {
-  margin-top: 6px;
-  background-color: white;
-  border-radius: 6px;
-}
-
-.summary {
-  font-size: 16px;
-  font-weight: bold;
-  background: transparent;
-  color: @text-color;
-  text-shadow: none;
-}
-
-.time {
-  font-size: 16px;
-  font-weight: bold;
-  background: transparent;
-  color: @text-color;
-  text-shadow: none;
-  margin-right: 18px;
-}
-
-.body {
-  font-size: 15px;
-  font-weight: normal;
-  background: transparent;
-  color: @text-color;
-  text-shadow: none;
-}
-
+/* ---------- Control center ---------- */
 .control-center {
-  background: @cc-bg;
-  margin: 10px;
-  /* margin-top: 10px; */
-  /* margin-right: 10px; */
-
-  border-radius: 6px;
-  padding: 1rem;
-}
-
-.control-center-list {
-  background: transparent;
-}
-
-.control-center-list-placeholder {
-  color: @cc-fg;
-  opacity: 1;
-}
-
-.floating-notifications {
-  background: transparent;
-}
-
-/* Window behind control center and on all other monitors */
-.blank-window {
-  background: alpha(black, 0.2);
-}
-
-/*** Widgets ***/
-
-/* Title widget */
-.widget-title {
-  margin: 0.6rem;
-  margin-bottom: 1rem;
-  font-size: 18px;
-  font-weight: bold;
-  color: @text-color;
-}
-.widget-title > button {
-  font-size: initial;
-  font-weight: bold;
-  color: @text-color;
-  text-shadow: none;
-  background: @noti-bg;
-  border: 1px solid @noti-border-color;
-  border-radius: 10rem;
-  padding: 5px 15px 5px 15px;
-}
-.widget-title > button:hover {
-  background: @noti-bg-hover;
-}
-
-/* DND widget */
-.widget-dnd {
-  margin: 0.4rem;
-  font-size: 1.1rem;
-  color: @text-color;
-  font-weight: bold;
-}
-
-.widget-dnd > switch {
-  font-size: initial;
-  border-radius: 10rem;
-  background: @noti-bg;
-  border: 1px solid @noti-border-color;
+  border: var(--border);
+  border-radius: var(--border-radius);
   box-shadow: none;
 }
 
-.widget-dnd > switch:checked {
-  background: @bg-selected;
+.control-center .control-center-list .notification {
+  box-shadow: none;
 }
 
-.widget-dnd > switch slider {
-  background: @dnd-slider-button;
-  border-radius: 10rem;
+.control-center .control-center-list-placeholder {
+  color: var(--text-dim);
 }
 
-.widget-dnd > switch slider:checked {
-  background: @dnd-slider-button-checked;
-  border-radius: 10rem;
-}
-
-/* Mpris widget */
-.widget-mpris {
-  margin: 0.4rem 0.4rem 0.4rem;
-  margin-top: 0.4rem;
-  background: @noti-bg;
-  color: @text-color;
-  border-radius: 6px;
-  border: 2px solid @noti-border-color;
-}
-.widget-mpris-player {
-  padding: 1rem 1rem 0 1rem;
-  margin: 0;
-}
-.widget-mpris-title {
-  font-weight: bold;
+/* Title: "Notifications" + Clear all */
+.widget-title > label {
   font-size: 16px;
-}
-.widget-mpris-subtitle {
-  font-size: 12px;
-  margin-bottom: 1.4rem;
+  font-weight: bold;
 }
 
-.widget-mpris > box > button {
-  padding: 0;
-  margin: 0;
-}
-
-.topbar-buttons > button {
+.widget-title > button {
+  border-radius: var(--radius-inner);
+  background: var(--glass-field);
   border: none;
-  background: transparent;
+  padding: 4px 12px;
 }
 
-/* Volume widget */
-
-.widget-volume {
-  background-color: @noti-bg;
-  color: @text-color;
-  margin: 0.4rem;
-  margin-bottom: 1rem;
-  padding: 0.8rem 1.4rem 0.8rem 1.4rem;
-  border-radius: 6px;
-  border: 2px solid @noti-border-color;
-  font-size: 22px;
+.widget-title > button:hover {
+  background: var(--glass-selected);
+  color: var(--accent);
 }
 
-.widget-volume > box > button {
-  background: transparent;
+/* Do not disturb */
+.widget-dnd label {
+  font-weight: bold;
+}
+
+.widget-dnd switch {
+  border-radius: var(--radius-inner);
+  background: var(--glass-field);
   border: none;
 }
 
-.per-app-volume {
-  background-color: @noti-bg;
-  padding: 4px 8px 8px 8px;
-  margin: 0px 8px 8px 8px;
-  border-radius: 6px;
+.widget-dnd switch:checked {
+  background: var(--accent);
+}
+
+.widget-dnd switch slider {
+  border-radius: 8px;
+  background: var(--text-color);
+}
+
+.widget-dnd switch:checked slider {
+  background: var(--on-accent);
+}
+
+/* Media player */
+.widget-mpris .widget-mpris-player {
+  border-radius: var(--border-radius);
+  border: var(--border);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-album-art {
+  border-radius: var(--radius-inner);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-title {
+  font-weight: bold;
+}
+
+/* Dim layer behind the control center */
+.blank-window {
+  background: transparent;
+}
+
+/* Focused / hovered row in the control center: rounded instead of a flat band */
+.notification-row:focus,
+.notification-row:hover {
+  background: transparent;
+}
+
+.notification-row:focus .notification-background .notification,
+.notification-row:hover .notification-background .notification {
+  background: var(--noti-bg-focus);
+}
+
+/* GTK4 list rows draw their own focus band; keep them transparent */
+.control-center .control-center-list row,
+.control-center .control-center-list row:focus,
+.control-center .control-center-list row:hover,
+.control-center .control-center-list row:selected {
+  background: transparent;
+  box-shadow: none;
+  outline: none;
 }

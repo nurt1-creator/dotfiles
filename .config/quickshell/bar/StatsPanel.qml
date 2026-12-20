@@ -11,9 +11,9 @@ Rectangle {
     implicitWidth: 260
     implicitHeight: col.implicitHeight + 28
     radius: Theme.radius
-    color: Theme.surface
+    color: Theme.glass
     border.width: 1
-    border.color: Theme.outlineVariant
+    border.color: Theme.glassBorder
 
     // Smooth appearance: slides down and fades in
     opacity: open ? 1 : 0
@@ -45,7 +45,7 @@ Rectangle {
             Layout.fillWidth: true
             implicitHeight: 5
             radius: 2.5
-            color: Theme.surfaceHigh
+            color: Theme.glassField
             Rectangle {
                 width: parent.width * Math.min(1, Math.max(0, fraction))
                 height: parent.height

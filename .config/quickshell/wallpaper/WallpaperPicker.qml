@@ -96,10 +96,10 @@ PanelWindow {
             anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: parent.height * 0.08 }
             width: parent.width * 0.62
             height: width * 9 / 16
-            radius: 22
-            color: Theme.surfaceHigh
+            radius: Theme.radius
+            color: Theme.glassField
             border.width: 1
-            border.color: Qt.alpha(Theme.primary, 0.35)
+            border.color: Theme.glassBorder
 
             Image {
                 id: big
@@ -160,7 +160,7 @@ PanelWindow {
                     anchors.centerIn: parent
                     width: 240
                     height: 135
-                    radius: 16
+                    radius: Theme.radiusInner
                     color: Theme.surfaceHigh
                     scale: card.selected ? 1.12 : (hover.hovered ? 1.04 : 0.94)
                     opacity: card.selected ? 1 : 0.7

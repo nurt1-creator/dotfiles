@@ -17,7 +17,7 @@ window {
     anchor:           center;
     border:           1px solid;
     border-color:     @glass-border;
-    border-radius:    20px;
+    border-radius:    14px;   /* outer radius, same as Hyprland windows and Quickshell */
     background-color: @glass;
     transparency:     "real";
 }
@@ -31,7 +31,7 @@ mainbox {
 inputbar {
     padding:          12px 16px;
     spacing:          12px;
-    border-radius:    14px;
+    border-radius:    10px;   /* inner radius */
     background-color: @glass-field;
     children:         [ "textbox-search", "entry" ];
 }
@@ -63,7 +63,7 @@ listview {
 element {
     padding:       9px 12px;
     spacing:       14px;
-    border-radius: 12px;
+    border-radius: 10px;
     cursor:        pointer;
 }
 
@@ -109,7 +109,7 @@ element-text {
 /* ---------- Messages ---------- */
 message {
     padding:          10px 14px;
-    border-radius:    12px;
+    border-radius:    10px;
     background-color: @glass-field;
 }
 
@@ -120,7 +120,7 @@ textbox {
 
 error-message {
     padding:          14px;
-    border-radius:    20px;
+    border-radius:    14px;
     background-color: @glass;
     text-color:       @foreground;
 }

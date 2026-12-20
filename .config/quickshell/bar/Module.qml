@@ -50,7 +50,7 @@ Item {
     // Hover highlight
     Rectangle {
         anchors.fill: parent
-        radius: height / 2
+        radius: Theme.radiusInner
         color: Theme.text
         opacity: root.hovered ? 0.08 : 0
         Behavior on opacity { NumberAnimation { duration: Theme.anim } }

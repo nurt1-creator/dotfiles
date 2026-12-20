@@ -20,6 +20,18 @@ hl.layer_rule({
     ignore_alpha = 0,
 })
 
+-- swaync popups and control center: blur behind the glass
+hl.layer_rule({
+    match        = { namespace = "swaync-notification-window" },
+    blur         = true,
+    ignore_alpha = 0.1,
+})
+hl.layer_rule({
+    match        = { namespace = "swaync-control-center" },
+    blur         = true,
+    ignore_alpha = 0.1,
+})
+
 -- Quickshell wallpaper picker: blur behind the dimmed backdrop
 hl.layer_rule({
     match        = { namespace = "quickshell-wallpaper" },
@@ -48,7 +60,7 @@ hl.config({
     },
 
     decoration = {
-        rounding = 8,
+        rounding = 14, -- same radius as Quickshell and rofi (outer: 14, inner: 10)
 
         blur = {
             enabled           = true,
