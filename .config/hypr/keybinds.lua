@@ -34,7 +34,7 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("swaylock"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("$HOME/.config/rofi/clipboard/clipboard-launcher.sh"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(ide))
-hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("$HOME/.config/rofi/wallselect/wallselect.sh"))
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
 hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(window))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("~/.config/hypr/Scripts/layout.sh"))
 

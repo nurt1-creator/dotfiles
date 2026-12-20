@@ -5,7 +5,7 @@ theme="$HOME/.config/rofi/mplayer/style.rasi"
 cover="$HOME/.cache/rofi-cover.png"
 
 esc() { sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'; }
-icon() { printf '<span font="Material Symbols Rounded 26">%s</span>' "$1"; }
+icon() { printf '%s' "$1"; }   # Material Symbols ligature (font set in style.rasi)
 
 status=$(playerctl status 2>/dev/null)
 if [ -z "$status" ]; then

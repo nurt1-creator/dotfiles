@@ -20,6 +20,13 @@ hl.layer_rule({
     ignore_alpha = 0,
 })
 
+-- Quickshell wallpaper picker: blur behind the dimmed backdrop
+hl.layer_rule({
+    match        = { namespace = "quickshell-wallpaper" },
+    blur         = true,
+    ignore_alpha = 0,
+})
+
 hl.layer_rule({
     match        = { namespace = "quickshell-bar" },
     blur         = true,

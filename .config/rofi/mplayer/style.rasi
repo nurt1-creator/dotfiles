@@ -33,5 +33,11 @@ listview {
 }
 
 element {
-    padding: 16px 4px;
+    padding: 14px 4px;
+}
+
+/* Icons are plain ligature names rendered with the icon font,
+   so rofi sizes the rows for the icons and nothing gets clipped */
+element-text {
+    font: "Material Symbols Rounded 24";
 }

@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell
 import "bar"
+import "wallpaper"
 
 ShellRoot {
     // One bar per monitor
@@ -9,4 +10,7 @@ ShellRoot {
         model: Quickshell.screens
         Bar { required property var modelData; screen: modelData }
     }
+
+    // Wallpaper picker (opened with Super+I)
+    WallpaperPicker {}
 }
