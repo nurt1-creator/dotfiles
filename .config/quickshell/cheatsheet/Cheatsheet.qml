@@ -1,5 +1,8 @@
-// Keybind cheatsheet (Super + /). Reads the binds and their "Group: description"
-// from Hyprland, so it always matches keybinds.lua. Type to search, Esc to close.
+// Keybind cheatsheet and editor (Super + /). Reads the binds and their
+// "Group: description" from Hyprland, so it always matches keybinds.lua.
+// Type to search, Esc to close. Hover a row and click the pencil to rebind it:
+// toggle the modifiers, press a key, save. Custom combos go to
+// ~/.config/hypr/keybinds-overrides.lua and Hyprland reloads right away.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -12,6 +15,19 @@ PanelWindow {
     property bool open: false
     property var groups: ({})     // group name -> [{ desc, mods: [], keys: [] }]
     property string query: ""
+    property var binds: []        // every bind: { mask, key, desc }
+    property var overrides: ({})  // description -> custom combo
+
+    // Editor state
+    property string editing: ""   // full description ("Group: desc") of the row being edited
+    property var editMods: ({ super: false, ctrl: false, alt: false, shift: false })
+    property string editKey: ""   // Hyprland key name
+    readonly property int editMask: (editMods.super ? 64 : 0) | (editMods.ctrl ? 4 : 0) | (editMods.alt ? 8 : 0) | (editMods.shift ? 1 : 0)
+    readonly property string conflict: {
+        if (!editKey) return ""
+        const hit = binds.find(b => b.mask === editMask && b.key.toLowerCase() === editKey.toLowerCase() && b.desc !== editing)
+        return hit ? hit.desc : ""
+    }
 
     // Group order, icons and which column they go to
     readonly property var left:  ["Apps", "Menus", "System"]
@@ -30,6 +46,83 @@ PanelWindow {
         XF86AudioNext: "Next", XF86AudioPrev: "Prev", XF86AudioPlay: "Play", XF86AudioPause: "Pause"
     })
 
+    // Physical key -> Hyprland key name (works whatever layout is active)
+    readonly property var scanKeys: ({
+        10: "1", 11: "2", 12: "3", 13: "4", 14: "5", 15: "6", 16: "7", 17: "8", 18: "9", 19: "0",
+        20: "minus", 21: "equal", 24: "Q", 25: "W", 26: "E", 27: "R", 28: "T", 29: "Y", 30: "U",
+        31: "I", 32: "O", 33: "P", 34: "bracketleft", 35: "bracketright", 38: "A", 39: "S", 40: "D",
+        41: "F", 42: "G", 43: "H", 44: "J", 45: "K", 46: "L", 47: "semicolon", 48: "apostrophe",
+        49: "grave", 51: "backslash", 52: "Z", 53: "X", 54: "C", 55: "V", 56: "B", 57: "N", 58: "M",
+        59: "comma", 60: "period", 61: "slash"
+    })
+
+    function hyprKey(e) {
+        if (scanKeys[e.nativeScanCode]) return scanKeys[e.nativeScanCode]
+        if (e.key >= Qt.Key_F1 && e.key <= Qt.Key_F24) return "F" + (e.key - Qt.Key_F1 + 1)
+        const named = {}
+        named[Qt.Key_Left] = "left"; named[Qt.Key_Right] = "right"; named[Qt.Key_Up] = "up"; named[Qt.Key_Down] = "down"
+        named[Qt.Key_Space] = "SPACE"; named[Qt.Key_Tab] = "TAB"; named[Qt.Key_Return] = "Return"; named[Qt.Key_Enter] = "Return"
+        named[Qt.Key_Backspace] = "BackSpace"; named[Qt.Key_Delete] = "Delete"; named[Qt.Key_Insert] = "Insert"
+        named[Qt.Key_Home] = "Home"; named[Qt.Key_End] = "End"; named[Qt.Key_PageUp] = "Page_Up"; named[Qt.Key_PageDown] = "Page_Down"
+        named[Qt.Key_Print] = "Print"
+        return named[e.key] ?? ""
+    }
+
+    function keyLabel(k) { return keyNames[k] ?? (k.length === 1 ? k.toUpperCase() : k) }
+
+    function startEdit(row) {
+        editing = row.group + ": " + row.desc
+        const m = {}
+        for (const x of ["super", "ctrl", "alt", "shift"]) m[x] = row.mods.map(v => v.toLowerCase()).includes(x)
+        editMods = m
+        editKey = row.rawKey
+        editor.forceActiveFocus()
+    }
+    function focusEditor() { editor.forceActiveFocus() }
+    function cancelEdit() { editing = ""; search.forceActiveFocus() }
+    function toggleMod(name) { const m = Object.assign({}, editMods); m[name] = !m[name]; editMods = m }
+
+    function comboString() {
+        const parts = []
+        if (editMods.super) parts.push("SUPER")
+        if (editMods.ctrl) parts.push("CTRL")
+        if (editMods.alt) parts.push("ALT")
+        if (editMods.shift) parts.push("SHIFT")
+        parts.push(editKey)
+        return parts.join(" + ")
+    }
+
+    function saveEdit() {
+        if (!editKey || conflict) return
+        const o = Object.assign({}, overrides)
+        o[editing] = comboString()
+        writeOverrides(o)
+    }
+    function resetEdit() {
+        const o = Object.assign({}, overrides)
+        delete o[editing]
+        writeOverrides(o)
+    }
+
+    function luaStr(v) { return '"' + v.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"' }
+    function writeOverrides(o) {
+        let text = "-- Keybind overrides, written by the Quickshell keybind cheatsheet (Super + /).\n"
+                 + "-- Safe to edit by hand or delete. Keys are bind descriptions from keybinds.lua.\n"
+                 + "return {\n"
+        for (const k of Object.keys(o).sort()) text += "    [" + luaStr(k) + "] = " + luaStr(o[k]) + ",\n"
+        text += "}\n"
+        overrides = o
+        overridesFile.setText(text)
+    }
+
+    function parseOverrides(text) {
+        const o = {}
+        const re = /\["((?:[^"\\]|\\.)*)"\]\s*=\s*"((?:[^"\\]|\\.)*)"/g
+        let m
+        while ((m = re.exec(text)) !== null) o[m[1].replace(/\\(.)/g, "$1")] = m[2].replace(/\\(.)/g, "$1")
+        overrides = o
+    }
+
     function mods(mask) {
         const out = []
         if (mask & 64) out.push("Super")
@@ -40,16 +133,18 @@ PanelWindow {
     }
 
     // Binds with the same description become one row: "Super + ← → ↑ ↓", "Super + 1 … 0"
-    function build(binds) {
+    function build(list) {
+        binds = list.filter(b => b.has_description).map(b => ({ mask: b.modmask, key: b.key, desc: b.description }))
         const rows = {}, order = []
-        for (const b of binds) {
+        for (const b of list) {
             if (!b.has_description) continue
             const i = b.description.indexOf(":")
             const group = i > 0 ? b.description.slice(0, i).trim() : "Other"
             const desc = i > 0 ? b.description.slice(i + 1).trim() : b.description
             const id = group + "|" + desc
-            if (!rows[id]) { rows[id] = { group, desc, mods: mods(b.modmask), keys: [] }; order.push(id) }
-            const k = keyNames[b.key] ?? b.key
+            if (!rows[id]) { rows[id] = { group, desc, mods: mods(b.modmask), keys: [], count: 0, rawKey: b.key }; order.push(id) }
+            rows[id].count++
+            const k = keyLabel(b.key)
             if (!rows[id].keys.includes(k)) rows[id].keys.push(k)
         }
         const g = {}
@@ -72,6 +167,8 @@ PanelWindow {
         if (open) { open = false; return }
         query = ""
         search.text = ""
+        editing = ""
+        overridesFile.reload()
         proc.running = true
         open = true
     }
@@ -85,6 +182,33 @@ PanelWindow {
         id: proc
         command: ["hyprctl", "binds", "-j"]
         stdout: StdioCollector { onStreamFinished: root.build(JSON.parse(text)) }
+    }
+
+    FileView {
+        id: overridesFile
+        path: Quickshell.env("HOME") + "/.config/hypr/keybinds-overrides.lua"
+        atomicWrites: true
+        onLoaded: root.parseOverrides(text())
+        // After saving: reload Hyprland, then read the binds back
+        onSaved: { root.editing = ""; reloadHypr.running = true; search.forceActiveFocus() }
+    }
+    Process {
+        id: reloadHypr
+        command: ["hyprctl", "reload"]
+        onExited: proc.running = true
+    }
+
+    // Invisible key catcher for the editor
+    Item {
+        id: editor
+        Keys.onPressed: e => {
+            if (e.key === Qt.Key_Escape) { root.cancelEdit(); e.accepted = true; return }
+            if ((e.key === Qt.Key_Return || e.key === Qt.Key_Enter) && root.editKey && e.modifiers === Qt.NoModifier && root.editKey !== "Return") {
+                root.saveEdit(); e.accepted = true; return
+            }
+            const k = root.hyprKey(e)
+            if (k) { root.editKey = k; e.accepted = true }
+        }
     }
 
     // ---------- Fullscreen overlay with the panel in the middle ----------
@@ -252,54 +376,8 @@ PanelWindow {
 
             Repeater {
                 model: card.rows
-                RowLayout {
-                    required property var modelData
-                    Layout.fillWidth: true
-                    spacing: 6
-
-                    Text {
-                        Layout.fillWidth: true
-                        text: modelData.desc
-                        font.family: Theme.font; font.pixelSize: 12
-                        color: Theme.text
-                        elide: Text.ElideRight
-                    }
-
-                    // Modifiers, a "+", then the keys
-                    Repeater {
-                        model: modelData.mods
-                        KeyChip { required property string modelData; label: modelData }
-                    }
-                    Text {
-                        visible: modelData.mods.length > 0
-                        text: "+"
-                        font.family: Theme.font; font.pixelSize: 11
-                        color: Theme.textDim
-                    }
-                    Repeater {
-                        model: modelData.keys
-                        KeyChip { required property string modelData; label: modelData; accent: true }
-                    }
-                }
+                BindRow { required property var modelData; row: modelData; sheet: root }
             }
-        }
-    }
-
-    component KeyChip: Rectangle {
-        property string label
-        property bool accent: false
-        implicitWidth: Math.max(26, chipText.implicitWidth + 14)
-        implicitHeight: 24
-        radius: 6
-        color: accent ? Theme.glassSelected : Qt.alpha(Theme.surface, 0.6)
-        border.width: 1
-        border.color: accent ? Theme.glassBorder : Theme.outlineVariant
-        Text {
-            id: chipText
-            anchors.centerIn: parent
-            text: parent.label
-            font.family: Theme.font; font.pixelSize: 11; font.bold: true
-            color: parent.accent ? Theme.primary : Theme.textDim
         }
     }
 }
