@@ -32,6 +32,7 @@ One glass island at the top, one accent color taken from the wallpaper, the same
 - **Glass everywhere.** Translucent panels with blur, the same corner radius (14 outside, 10 inside) in Hyprland, Quickshell and rofi.
 - **Notifications (Quickshell).** Popups slide out from under the bar; the notification center floats in the middle of the screen. Do Not Disturb with a right click on the bell.
 - **Quick settings.** Network, Bluetooth (if present), Do Not Disturb, microphone, night light, volume sliders and audio device switching.
+- **GTK and Qt apps.** `adw-gtk3-dark` plus a matugen-generated `gtk.css` (GTK 3, GTK 4, libadwaita), and qt6ct plus a KDE color scheme for Qt and KDE apps such as Dolphin. They follow the wallpaper colors, like everything else.
 - **Monitor brightness.** A slider in quick settings that talks to the monitor over DDC/CI (needs `i2c-tools`; the installer sets up the i2c group).
 - **Night light.** Warmth slider and an automatic schedule you can change (by default 20:00–07:00), via hyprsunset.
 - **Music widget.** Cover, track info, a seekable progress bar and controls for any MPRIS player (Spotify, the browser, mpv…).

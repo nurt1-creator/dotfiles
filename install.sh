@@ -68,6 +68,8 @@ core=(
     pipewire pipewire-pulse wireplumber pavucontrol playerctl networkmanager
     # Clipboard, screenshots, helpers used by the scripts
     wl-clipboard cliphist grim slurp imagemagick libnotify xdg-utils jq curl git rsync lsd
+    # App theming: GTK (adw-gtk3 + libadwaita) and Qt (qt6ct) follow the wallpaper colors
+    adw-gtk-theme qt6ct
     # Monitor brightness slider (DDC/CI over i2c)
     i2c-tools
 )
@@ -168,6 +170,15 @@ setup_services() {
     run sudo systemctl enable --now NetworkManager.service
     run systemctl --user enable --now pipewire.socket pipewire-pulse.socket wireplumber.service
     ok "NetworkManager, PipeWire"
+
+    # GTK apps: dark adw-gtk3 theme, icons and cursor (colors come from matugen)
+    if command -v gsettings >/dev/null; then
+        run gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+        run gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-dark
+        run gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark
+        run gsettings set org.gnome.desktop.interface cursor-theme OutLier
+        ok "GTK theme settings"
+    fi
 
     # Monitor brightness slider talks DDC/CI over i2c: needs the module and the i2c group
     if ask "Enable the monitor brightness slider (loads i2c-dev, adds you to the i2c group)?" y; then
