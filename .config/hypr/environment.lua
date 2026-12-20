@@ -10,7 +10,7 @@
 --
 --
 hl.env("XCURSOR_SIZE", "24")
-hl.env("XCURSOR_THEME", "Fuchsia")
+hl.env("XCURSOR_THEME", "OutLier")
 
 hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")

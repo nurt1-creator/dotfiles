@@ -108,5 +108,8 @@ unalias ls 2>/dev/null
 alias ls='lsd'
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
-fastfetch
+# fastfetch with a random logo from ~/.config/fastfetch/images
+ff_logos=(~/.config/fastfetch/images/*(N))
+if (( ${#ff_logos} )); then fastfetch --logo "${ff_logos[RANDOM % ${#ff_logos} + 1]}"; else fastfetch; fi
+unset ff_logos
 export PATH="$HOME/.local/bin:$PATH"

@@ -128,7 +128,7 @@ install_configs() {
     fi
     ok "scripts made executable"
 
-    # Cursor themes (Fuchsia is the default cursor)
+    # Cursor themes (OutLier is the default cursor)
     if [[ -d $repo/.icons ]]; then
         run mkdir -p "$HOME/.local/share/icons"
         run cp -r "$repo/.icons/." "$HOME/.local/share/icons/"
