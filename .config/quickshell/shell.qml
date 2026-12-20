@@ -20,6 +20,7 @@ ShellRoot {
     Popups {}
     Center {}
 
-    // Keyboard layout OSD under the bar
+    // OSDs under the bar: keyboard layout and volume
     LayoutOsd {}
+    VolumeOsd {}
 }
