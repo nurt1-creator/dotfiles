@@ -39,6 +39,15 @@ Singleton {
         while (popups.count > maxPopups) popups.remove(popups.count - 1)
     }
 
+    // A notification was updated in place: bump it and pop it up again
+    function refresh(nid) {
+        const n = get(nid); if (!n) return
+        times[nid] = new Date()
+        const h = indexIn(history, nid)
+        if (h > 0) history.move(h, 0, 1)
+        showPopup(n)
+    }
+
     function hidePopup(nid) {
         const i = indexIn(popups, nid)
         if (i >= 0) popups.remove(i)
@@ -95,6 +104,13 @@ Singleton {
             if (!n.transient && root.indexIn(root.history, nid) < 0) root.history.insert(0, { nid })
             root.showPopup(n)
             n.closed.connect(() => root.forget(nid))
+
+            // Apps can replace a notification in place (notify-send -r, volume, layout,
+            // players). Quickshell then only updates the object, so show it again.
+            const refresh = () => root.refresh(nid)
+            n.summaryChanged.connect(refresh)
+            n.bodyChanged.connect(refresh)
+            n.hintsChanged.connect(refresh)
         }
     }
 
