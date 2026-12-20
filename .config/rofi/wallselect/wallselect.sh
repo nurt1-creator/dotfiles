@@ -19,11 +19,5 @@ selected=$(printf "$entries" | rofi -dmenu \
 if [ -n "$selected" ]; then
     full_path="$folder/$selected"
    
-    awww img "$full_path" \
-        --transition-type wave \
-        --transition-step 120 \
-        --transition-fps 144 \
-        --transition-duration 1.5
-
-    notify-send "Wallpaper changed" "Installed: $selected"
+    "$HOME/.config/hypr/Scripts/set-wall.sh" "$full_path"
 fi

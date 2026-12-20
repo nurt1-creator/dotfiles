@@ -1,8 +1,4 @@
-@define-color background #282c34;
-@define-color background-alt #353b45;
-@define-color foreground #abb2bf;
-@define-color accent #61afef;
-@define-color warning #e06c75;
+@import "colors/matugen.css";
 
 * {
     border: none;

@@ -9,6 +9,9 @@
 --              | $$      | $$
 --              | $$      | $$
 --              |__/      |__/
+-- Цвета рамок из обоев (файл генерирует matugen; если его ещё нет — пропускаем)
+pcall(require, "colors")
+
 -- Layer rules (бывшие layerrule + blurls из windowrules.conf)
 hl.layer_rule({
     match        = { namespace = "waybar" },
@@ -20,7 +23,7 @@ hl.config({
     general = {
         gaps_in     = 7,
         gaps_out    = 10,
-        border_size = 0,
+        border_size = 2,
 
         layout = "dwindle",
 

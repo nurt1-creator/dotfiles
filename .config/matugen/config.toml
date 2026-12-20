@@ -1,0 +1,42 @@
+# matugen: берёт цвета из обоев и раскладывает их по всем программам.
+# Запускается из ~/.config/hypr/Scripts/set-wall.sh при смене обоев.
+
+[config]
+
+# Базовые цвета для терминала. matugen подгоняет их под палитру обоев,
+# поэтому красный/зелёный и т.д. остаются узнаваемыми, но в тон теме.
+[config.custom_colors]
+red     = "#e06c75"
+green   = "#98c379"
+yellow  = "#e5c07b"
+blue    = "#61afef"
+magenta = "#c678dd"
+cyan    = "#56b6c2"
+
+[templates.kitty]
+input_path  = "~/.config/matugen/templates/kitty.conf"
+output_path = "~/.config/kitty/colors.conf"
+post_hook   = "pkill -USR1 -x kitty; true"
+
+[templates.rofi]
+input_path  = "~/.config/matugen/templates/rofi.rasi"
+output_path = "~/.config/rofi/colors/matugen.rasi"
+
+[templates.swaync]
+input_path  = "~/.config/matugen/templates/swaync.css"
+output_path = "~/.config/swaync/colors.css"
+post_hook   = "swaync-client -rs >/dev/null 2>&1; true"
+
+[templates.waybar]
+input_path  = "~/.config/matugen/templates/waybar.css"
+output_path = "~/.config/waybar/colors/matugen.css"
+post_hook   = "pkill -USR2 -x waybar; true"
+
+[templates.hyprland]
+input_path  = "~/.config/matugen/templates/hypr-colors.lua"
+output_path = "~/.config/hypr/colors.lua"
+post_hook   = "hyprctl reload >/dev/null 2>&1; true"
+
+[templates.quickshell]
+input_path  = "~/.config/matugen/templates/quickshell.json"
+output_path = "~/.config/quickshell/colors.json"

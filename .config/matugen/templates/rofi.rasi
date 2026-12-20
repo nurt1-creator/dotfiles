@@ -1,0 +1,10 @@
+/* Сгенерировано matugen из обоев — не редактировать вручную. */
+* {
+    background:     {{colors.surface.default.hex}};
+    background-alt: {{colors.surface_container_high.default.hex}};
+    foreground:     {{colors.on_surface.default.hex}};
+    selected:       {{colors.primary.default.hex}};
+    active:         {{colors.tertiary.default.hex}};
+    urgent:         {{colors.error.default.hex}};
+    outline:        {{colors.outline_variant.default.hex}};
+}

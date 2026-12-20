@@ -1,0 +1,23 @@
+/* Сгенерировано matugen из обоев — не редактировать вручную. */
+@define-color cc-bg                      #19120c;
+@define-color cc-fg                      #efe0d5;
+@define-color text-color                 #efe0d5;
+@define-color text-color-disabled        #9e8e82;
+@define-color bg-selected                #feb877;
+
+@define-color floating-noti-bg           @cc-bg;
+@define-color floating-noti-border-color #feb877;
+@define-color floating-noti-bg-darker    #130d07;
+@define-color floating-noti-bg-hover     #312822;
+@define-color floating-noti-close-bg     #3c332c;
+@define-color floating-noti-close-bg-hover #51443a;
+
+@define-color noti-bg                    @floating-noti-bg-hover;
+@define-color noti-border-color          @floating-noti-bg-hover;
+@define-color noti-bg-darker             #221a14;
+@define-color noti-bg-hover              #3c332c;
+@define-color noti-close-bg              #312822;
+@define-color noti-close-bg-hover        #51443a;
+
+@define-color dnd-slider-button          @cc-fg;
+@define-color dnd-slider-button-checked  @cc-bg;
