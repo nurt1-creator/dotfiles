@@ -27,7 +27,7 @@ awww img "$wall" \
 mkdir -p "$HOME/.cache"
 ln -sfn "$wall" "$current"
 
-# Palette from the wallpaper -> kitty, rofi, swaync, window borders, quickshell
+# Palette from the wallpaper -> kitty, rofi, window borders, quickshell
 if ! err=$(matugen image "$wall" -m dark --source-color-index 0 -q 2>&1); then
     notify-send "Theme" "matugen failed to build a palette: $err"
     exit 1

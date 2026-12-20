@@ -2,7 +2,7 @@
 # Copies the current configs from ~/.config into this repository.
 set -e
 repo="$(cd "$(dirname "$0")" && pwd)"
-dirs=(hypr quickshell matugen rofi kitty swaync swaylock fastfetch btop gtk-3.0 nvim zed)
+dirs=(hypr quickshell matugen rofi kitty swaylock fastfetch btop gtk-3.0 nvim zed)
 for d in "${dirs[@]}"; do
     [ -d "$HOME/.config/$d" ] || continue
     rsync -a --delete --exclude '*.7z' "$HOME/.config/$d/" "$repo/.config/$d/"

@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import "bar"
 import "wallpaper"
+import "notifications"
 
 ShellRoot {
     // One bar per monitor
@@ -13,4 +14,8 @@ ShellRoot {
 
     // Wallpaper picker (opened with Super+I)
     WallpaperPicker {}
+
+    // Notifications: popups under the bar + floating notification center
+    Popups {}
+    Center {}
 }

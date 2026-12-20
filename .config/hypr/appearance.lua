@@ -20,14 +20,14 @@ hl.layer_rule({
     ignore_alpha = 0,
 })
 
--- swaync popups and control center: blur behind the glass
+-- Quickshell notification popups and notification center: blur behind the glass
 hl.layer_rule({
-    match        = { namespace = "swaync-notification-window" },
+    match        = { namespace = "quickshell-notifications" },
     blur         = true,
     ignore_alpha = 0.1,
 })
 hl.layer_rule({
-    match        = { namespace = "swaync-control-center" },
+    match        = { namespace = "quickshell-notification-center" },
     blur         = true,
     ignore_alpha = 0.1,
 })

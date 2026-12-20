@@ -22,11 +22,6 @@ post_hook   = "pkill -USR1 -x kitty; true"
 input_path  = "~/.config/matugen/templates/rofi.rasi"
 output_path = "~/.config/rofi/colors/matugen.rasi"
 
-[templates.swaync]
-input_path  = "~/.config/matugen/templates/swaync.css"
-output_path = "~/.config/swaync/colors.css"
-post_hook   = "swaync-client -rs >/dev/null 2>&1; true"
-
 [templates.hyprland]
 input_path  = "~/.config/matugen/templates/hypr-colors.lua"
 output_path = "~/.config/hypr/colors.lua"

@@ -36,7 +36,7 @@ countdown() {
         notify-send -a Screenshot -t 900 -h string:x-canonical-private-synchronous:shot "Taking a screenshot in $s"
         sleep 1
     done
-    swaync-client -C >/dev/null 2>&1
+    qs ipc call notifications clearPopups >/dev/null 2>&1
     sleep 0.3
 }
 

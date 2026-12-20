@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# layout.sh - keyboard layout change notification (Hyprland + swaync)
+# layout.sh - keyboard layout change notification (Hyprland + Quickshell notifications)
 #
 #   layout.sh          switch to the next layout and show a notification
 #   layout.sh show     only show a notification for the current layout
