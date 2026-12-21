@@ -77,6 +77,7 @@ Press **`Super + /`** to see all of them. The main ones:
 | `Super + N` | Notification center |
 | `Super + I` | Wallpaper picker |
 | `Super + V` | Clipboard history |
+| `Super + U` | System updates (pacman, AUR, Flatpak) |
 | `Super + S` | Screenshot |
 | `Super + Shift + S` | Copy text from the screen (OCR, English and Russian) |
 | `Super + R` / `Super + Shift + R` | Record the screen / an area (press again to stop) |
@@ -86,7 +87,7 @@ Press **`Super + /`** to see all of them. The main ones:
 | `Super + Backspace` | Power menu |
 | `Super + Space` | Switch keyboard layout |
 
-Also: the layout name shows up next to the text cursor, the screen locks after 15 minutes of inactivity (off after 20), and the SDDM login screen follows the wallpaper (`sddm/install-theme.sh`).
+Also: the layout name shows up next to the text cursor, the screen locks after 15 minutes of inactivity (off after 20; the "Stay awake" tile in quick settings pauses this), and the SDDM login screen follows the wallpaper (`sddm/install-theme.sh`).
 
 ## Customization
 

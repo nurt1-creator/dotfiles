@@ -1,5 +1,5 @@
 // Quick settings (click the volume in the bar, or Super + P): a glass card under
-// the bar with toggles (network, Bluetooth, Do Not Disturb, microphone),
+// the bar with toggles (network, Bluetooth, Do Not Disturb, microphone, stay awake),
 // monitor brightness, output / input volume sliders with device pickers, uptime and power buttons.
 import QtQuick
 import QtQuick.Layouts
@@ -187,6 +187,13 @@ PanelWindow {
                         : NightLight.auto ? "Auto " + NightLight.scheduleText : "Off"
                     active: NightLight.enabled
                     onClicked: NightLight.toggle()
+                }
+                Tile {
+                    icon: "coffee"
+                    title: "Stay awake"
+                    subtitle: StayAwake.enabled ? "No auto lock" : "Off"
+                    active: StayAwake.enabled
+                    onClicked: StayAwake.enabled = !StayAwake.enabled
                 }
             }
 

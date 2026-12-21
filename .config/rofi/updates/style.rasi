@@ -1,0 +1,36 @@
+/* Update menu (Super+U): actions on top, pending packages below. */
+configuration {
+    show-icons: true;
+}
+
+@import "~/.config/rofi/shared/glass.rasi"
+
+window {
+    width: 640px;
+}
+
+mainbox {
+    children: [ "inputbar", "message", "listview" ];
+}
+
+textbox-search {
+    str: "system_update_alt";
+}
+
+entry {
+    placeholder: "Search updates";
+}
+
+listview {
+    lines:        10;
+    columns:      1;
+    fixed-height: false;
+}
+
+element-icon {
+    size: 22px;
+}
+
+element-text {
+    font: "JetBrains Mono 10";
+}

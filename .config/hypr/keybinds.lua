@@ -51,6 +51,7 @@ bind(mainMod .. " + R", hl.dsp.exec_cmd("$HOME/.config/hypr/Scripts/record.sh sc
 bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("$HOME/.config/hypr/Scripts/record.sh area"), { description = "System: Record an area (start / stop)" })
 bind(mainMod .. " + period", hl.dsp.exec_cmd("$HOME/.config/rofi/emoji/emoji.sh"), { description = "Menus: Emoji and symbols" })
 bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("$HOME/.config/hypr/Scripts/color-pick.sh"), { description = "System: Pick a color from the screen" })
+bind(mainMod .. " + U", hl.dsp.exec_cmd("$HOME/.config/rofi/updates/updates.sh"), { description = "Menus: System updates" })
 bind(mainMod .. " + M", hl.dsp.exec_cmd("qs ipc call music toggle"), { description = "Menus: Music player" })
 bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"), { description = "System: Lock screen" })
 bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call notifications toggle"), { description = "Menus: Notification center" })

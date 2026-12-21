@@ -29,6 +29,14 @@ hl.window_rule({
     center = true,
 })
 
+-- Update terminal opened by the update menu (Super+U)
+hl.window_rule({
+    match  = { class = "^(updates)$" },
+    float  = true,
+    size   = "1000 650",
+    center = true,
+})
+
 -- Floating + centered
 hl.window_rule({
     match  = { class = "^(file_progress|dialog|download|notification|error|splash|confirmreset)$" },

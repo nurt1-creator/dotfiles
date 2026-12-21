@@ -15,6 +15,8 @@ PanelWindow {
     color: "transparent"
     WlrLayershell.namespace: "quickshell-bar"
 
+    IdleInhibitor { window: bar; enabled: StayAwake.enabled }
+
     mask: Region {
         item: pill
         Region { item: stats.visible ? stats : null }

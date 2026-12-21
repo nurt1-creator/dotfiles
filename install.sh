@@ -76,6 +76,8 @@ core=(
     hyprpicker
     # Lock and screen off when idle
     hypridle
+    # Fresh update list for the update menu (Super+U)
+    pacman-contrib
     # Screen recording (Super+R) and copying text from the screen (Super+Shift+S)
     gpu-screen-recorder tesseract tesseract-data-eng tesseract-data-rus
     # Build layout-hint (layout name next to the text cursor)
