@@ -14,8 +14,15 @@ window=$(tile select_window Window)
 in5=$(tile timer "In 5s")
 in10=$(tile timer_10 "In 10s")
 
+# Recording tiles; while recording they turn into a single Stop tile
+if [ -f "${XDG_RUNTIME_DIR:-/tmp}/record.pid" ]; then
+    rec=("$(tile stop_circle Stop)")
+else
+    rec=("$(tile videocam Record)" "$(tile screen_record "Rec area")")
+fi
+
 choose() {
-    printf '%s\0' "$@" | rofi -dmenu -sep '\0' -eh 4 -markup-rows -i \
+    printf '%s\0' "$@" | rofi -dmenu -sep '\0' -eh 4 -l 1 -markup-rows -i \
         -mesg "<b>Screenshot</b>  ·  ${dir/#$HOME/\~}" -theme "$theme"
 }
 
@@ -42,7 +49,15 @@ countdown() {
 
 focused_monitor() { hyprctl monitors -j | jq -r '.[] | select(.focused) | .name'; }
 
-case "$(choose "$screen" "$area" "$window" "$in5" "$in10")" in
+choice=$(choose "$screen" "$area" "$window" "$in5" "$in10" "${rec[@]}")
+record="$HOME/.config/hypr/Scripts/record.sh"
+case "$choice" in
+    *Stop) exec "$record" screen ;;
+    *">"$'\n'"Record") sleep 0.4; exec "$record" screen ;;
+    *"Rec area") sleep 0.2; exec "$record" area ;;
+esac
+
+case "$choice" in
     "$screen") sleep 0.4; grim -o "$(focused_monitor)" "$file" ;;
     "$area")   sleep 0.2; geom=$(slurp) && grim -g "$geom" "$file" ;;
     "$window") sleep 0.4; grim -g "$(hyprctl activewindow -j | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')" "$file" ;;

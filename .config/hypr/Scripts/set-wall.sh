@@ -32,3 +32,6 @@ if ! err=$(matugen image "$wall" -m dark --source-color-index 0 -q 2>&1); then
     notify-send "Theme" "matugen failed to build a palette: $err"
     exit 1
 fi
+
+# Login screen follows the wallpaper too (in the background, blurring takes a moment)
+"$HOME/.config/hypr/Scripts/sddm-sync.sh" &

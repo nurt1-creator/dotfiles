@@ -72,6 +72,14 @@ core=(
     adw-gtk-theme qt6ct
     # Monitor brightness slider (DDC/CI over i2c)
     i2c-tools
+    # Color picker (Super+Shift+C)
+    hyprpicker
+    # Lock and screen off when idle
+    hypridle
+    # Screen recording (Super+R) and copying text from the screen (Super+Shift+S)
+    gpu-screen-recorder tesseract tesseract-data-eng tesseract-data-rus
+    # Build layout-hint (layout name next to the text cursor)
+    gcc pkgconf wayland pango cairo
 )
 apps=(firefox dolphin zed neovim btop fastfetch)
 aur=(ttf-material-symbols-variable-git)   # icon font used by Quickshell and rofi
@@ -131,6 +139,10 @@ install_configs() {
         find "$HOME/.config/hypr/Scripts" "$HOME/.config/rofi" -name '*.sh' -exec chmod +x {} +
     fi
     ok "scripts made executable"
+
+    if run "$HOME/.config/hypr/layout-hint/build.sh"; then ok "layout-hint built"; else
+        warn "layout-hint did not build: no layout hint next to the text cursor"
+    fi
 
     # Cursor themes (OutLier is the default cursor)
     if [[ -d $repo/.icons ]]; then
@@ -199,10 +211,9 @@ setup_services() {
         fi
     done
 
-    local theme="$repo/sddm/sddm-astronaut-theme/setup.sh"
-    if [[ -f $theme ]] && ask "Set up the SDDM login screen theme (astronaut, pixel_sakura)?" n; then
-        run sudo pacman -S --needed --noconfirm sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg
-        if ((DRY)); then run "$theme" -t pixel_sakura; else (cd "$(dirname "$theme")" && bash ./setup.sh -t pixel_sakura); fi
+    if ask "Set up the SDDM login screen theme (glass)?" n; then
+        run sudo pacman -S --needed --noconfirm sddm qt6-svg
+        run "$repo/sddm/install-theme.sh"
         run sudo systemctl enable sddm.service
         ok "SDDM"
     fi

@@ -3,8 +3,8 @@
 hl.config({
     general = {
         col = {
-            active_border   = "rgba(89d0edee)",
-            inactive_border = "rgba(40484c66)",
+            active_border   = "rgba(ffb2baee)",
+            inactive_border = "rgba(52434466)",
         },
     },
 })

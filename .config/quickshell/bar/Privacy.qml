@@ -16,7 +16,12 @@ Item {
     // Audio input streams = apps listening to a microphone. The media class
     // needs the node properties, so all streams are tracked (they are few).
     readonly property var streams: nodes.filter(n => n.isStream)
-    readonly property var micStreams: streams.filter(n => (n.properties ?? {})["media.class"] === "Stream/Input/Audio")
+    // Streams that capture an output (stream.capture.sink) record desktop sound,
+    // not the microphone: screen recorders, visualizers.
+    readonly property var micStreams: streams.filter(n => {
+        const p = n.properties ?? {}
+        return p["media.class"] === "Stream/Input/Audio" && String(p["stream.capture.sink"]) !== "true"
+    })
     // Screencast streams created by xdg-desktop-portal-hyprland
     readonly property var screenNodes: nodes.filter(n => (n.type & PwNodeType.Video) && (n.name ?? "").startsWith("xdph"))
     property string recorder: ""      // name of a running wlroots recorder
@@ -40,7 +45,7 @@ Item {
 
     Process {
         id: rec
-        command: ["sh", "-c", "pgrep -x -l 'wf-recorder|wl-screenrec|gpu-screen-recorder|wl-recorder' | head -1 | cut -d' ' -f2"]
+        command: ["sh", "-c", "pgrep -x -l 'wf-recorder|wl-screenrec|gpu-screen-reco|wl-recorder' | head -1 | cut -d' ' -f2"]
         stdout: StdioCollector { onStreamFinished: root.recorder = text.trim() }
     }
     Timer { interval: 3000; running: true; repeat: true; triggeredOnStart: true; onTriggered: rec.running = true }

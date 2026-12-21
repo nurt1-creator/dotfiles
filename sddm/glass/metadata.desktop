@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Glass
+Description=Minimal tinted-glass login screen, colored from the wallpaper
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=glass
+Theme-API=2.0
+QtVersion=6

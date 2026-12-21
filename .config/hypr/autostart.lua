@@ -16,6 +16,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("qs -d")  -- Quickshell bar
     hl.exec_cmd("hyprsunset -i")  -- night light; Quickshell sets the color and the schedule
+    hl.exec_cmd("hypridle")  -- lock and screen off when idle (hypridle.conf)
+    -- Layout name next to the text cursor (built by layout-hint/build.sh)
+    hl.exec_cmd("$HOME/.local/bin/layout-hint")
     -- Wallpaper + color theme: restores the last selected wallpaper
     hl.exec_cmd("$HOME/.config/hypr/Scripts/set-wall.sh")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")

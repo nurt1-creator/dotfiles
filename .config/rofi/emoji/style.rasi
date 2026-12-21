@@ -1,0 +1,34 @@
+/* Emoji picker (Super+period): search + grid. */
+@import "~/.config/rofi/shared/glass.rasi"
+
+window {
+    width: 640px;
+}
+
+mainbox {
+    children: [ "inputbar", "listview" ];
+}
+
+textbox-search {
+    str: "mood";
+}
+
+entry {
+    placeholder: "Search emoji";
+}
+
+listview {
+    columns: 10;
+    lines:   6;
+    layout:  vertical;
+    flow:    horizontal;
+}
+
+element {
+    padding: 8px 0;
+}
+
+element-text {
+    font:             "JetBrains Mono 20";
+    horizontal-align: 0.5;
+}

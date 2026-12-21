@@ -1,2 +1,11 @@
 /* Screenshot menu (Super+S): a row of large tiles. */
 @import "~/.config/rofi/shared/tiles.rasi"
+
+/* Five screenshot tiles plus the recording ones */
+window {
+    width: 860px;
+}
+
+listview {
+    columns: 7;
+}
