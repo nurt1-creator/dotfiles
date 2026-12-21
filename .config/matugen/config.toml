@@ -57,3 +57,9 @@ output_path = "~/.config/kdeglobals"
 [templates.kdescheme]
 input_path  = "~/.config/matugen/templates/kdeglobals"
 output_path = "~/.local/share/color-schemes/Matugen.colors"
+
+# Neovim: palette for tokyonight; running instances reload on SIGUSR1
+[templates.nvim]
+input_path  = "~/.config/matugen/templates/nvim.lua"
+output_path = "~/.config/nvim/lua/matugen_colors.lua"
+post_hook   = "pkill -USR1 -x nvim; true"

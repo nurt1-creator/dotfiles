@@ -172,6 +172,8 @@ Rectangle {
                 focus: true
                 clip: true
                 echoMode: TextInput.Password
+                // No caret: it would cross the placeholder; the dots show the input
+                cursorDelegate: Item {}
                 passwordCharacter: "●"
                 horizontalAlignment: TextInput.AlignHCenter
                 verticalAlignment: TextInput.AlignVCenter

@@ -197,7 +197,8 @@ setup_services() {
     # Monitor brightness slider talks DDC/CI over i2c: needs the module and the i2c group
     if ask "Enable the monitor brightness slider (loads i2c-dev, adds you to the i2c group)?" y; then
         run sudo sh -c 'echo i2c-dev > /etc/modules-load.d/i2c-dev.conf'
-        run sudo modprobe i2c-dev
+        # Fails right after a kernel upgrade; the module then loads on the next boot
+        run sudo modprobe i2c-dev || warn "i2c-dev will load after a reboot"
         getent group i2c >/dev/null || run sudo groupadd i2c
         run sudo usermod -aG i2c "$USER"
         ok "i2c (log out and in again for the group to apply)"
