@@ -1,0 +1,6 @@
+[Unit]
+Description=Update Spotify Soloist
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/quickshell/spotify/soloist-update.sh

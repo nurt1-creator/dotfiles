@@ -39,7 +39,7 @@ lock_screen() {
 
 case "$(choose "$header" "$lock" "$suspend" "$logout" "$reboot" "$shutdown")" in
     "$lock")     lock_screen ;;
-    "$suspend")  playerctl -a pause 2>/dev/null; lock_screen; sleep 0.5; systemctl suspend ;;
+    "$suspend")  "$HOME/.config/hypr/Scripts/media.sh" pause; lock_screen; sleep 0.5; systemctl suspend ;;
     "$logout")   confirm "Log out"   && hyprctl dispatch 'hl.dsp.exit()' ;;
     "$reboot")   confirm "Reboot"    && systemctl reboot ;;
     "$shutdown") confirm "Shut down" && systemctl poweroff ;;

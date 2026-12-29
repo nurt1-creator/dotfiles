@@ -8,6 +8,7 @@ import "osd"
 import "cheatsheet"
 import "music"
 import "quicksettings"
+import "spotify"
 
 ShellRoot {
     // One bar per monitor
@@ -32,6 +33,9 @@ ShellRoot {
 
     // Music widget (Super + M)
     Music {}
+
+    // Spotify window (Super + G)
+    SpotifyWindow {}
 
     // Quick settings (click the volume in the bar, or Super + P)
     QuickSettings {}

@@ -1,5 +1,5 @@
 // Music widget (Super + M): a glass card that slides out from under the bar.
-// Works with any MPRIS player (Spotify, browser, mpv, ...).
+// Works with any MPRIS player (browser, mpv, ...) and with the Spotify window's player.
 // Keys: Space play/pause, ← → seek 10 s, , . previous/next, Tab next player, Esc close.
 import QtQuick
 import QtQuick.Layouts
@@ -9,13 +9,14 @@ import Quickshell.Wayland
 import Quickshell.Services.Mpris
 import Quickshell.Widgets
 import "../bar"
+import "../spotify"
 
 PanelWindow {
     id: root
     property bool open: false
 
     // ---------- Player selection ----------
-    readonly property var players: Mpris.players.values
+    readonly property var players: Spotify.hasPlayer ? [Spotify.player, ...Mpris.players.values] : Mpris.players.values
     property string pinned: ""    // dbusName chosen with Tab / the arrows
     readonly property var player: {
         const list = players
@@ -38,7 +39,11 @@ PanelWindow {
         return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0")
     }
     function seekBy(sec) {
-        if (player?.canSeek) player.position = Math.max(0, Math.min(player.length, player.position + sec))
+        if (player?.canSeek) seekTo(Math.max(0, Math.min(player.length, player.position + sec)))
+    }
+    function seekTo(sec) {
+        if (player.seekTo) player.seekTo(sec)     // Spotify.player
+        else player.position = sec
     }
 
     function toggle() { open = !open; if (open) { pinned = ""; card.forceActiveFocus() } }
@@ -254,7 +259,7 @@ PanelWindow {
                         function at(x) { return Math.max(0, Math.min(1, x / width)) }
                         onPressed: e => frac = at(e.x)
                         onPositionChanged: e => { if (pressed) frac = at(e.x) }
-                        onReleased: root.player.position = frac * root.player.length
+                        onReleased: root.seekTo(frac * root.player.length)
                     }
                 }
                 RowLayout {
@@ -284,7 +289,7 @@ PanelWindow {
                     icon: "shuffle"
                     visible: root.player?.shuffleSupported ?? false
                     active: root.player?.shuffle ?? false
-                    onClicked: root.player.shuffle = !root.player.shuffle
+                    onClicked: root.player.toggleShuffle ? root.player.toggleShuffle() : root.player.shuffle = !root.player.shuffle
                 }
                 ControlButton { icon: "replay_10"; enabled: root.player?.canSeek ?? false; onClicked: root.seekBy(-10) }
                 ControlButton { icon: "skip_previous"; enabled: root.player?.canGoPrevious ?? false; onClicked: root.player.previous() }
@@ -300,7 +305,8 @@ PanelWindow {
                     icon: root.player?.loopState === MprisLoopState.Track ? "repeat_one" : "repeat"
                     visible: root.player?.loopSupported ?? false
                     active: (root.player?.loopState ?? MprisLoopState.None) !== MprisLoopState.None
-                    onClicked: root.player.loopState = root.player.loopState === MprisLoopState.None ? MprisLoopState.Playlist
+                    onClicked: if (root.player.cycleLoop) root.player.cycleLoop()
+                        else root.player.loopState = root.player.loopState === MprisLoopState.None ? MprisLoopState.Playlist
                         : root.player.loopState === MprisLoopState.Playlist ? MprisLoopState.Track : MprisLoopState.None
                 }
             }

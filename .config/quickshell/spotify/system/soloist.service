@@ -1,0 +1,16 @@
+# Spotify Soloist: Spotify's own background player, used by the Quickshell Spotify window.
+# Enabled by ../spotify-setup.sh. The key (soloist setup-api-key) is kept in ~/.local/share/soloist
+[Unit]
+Description=Spotify Soloist
+After=pipewire.service
+
+[Service]
+# Port 0: a free port is chosen on every start and written to ~/.local/share/soloist/ws.port
+ExecStart=%h/.local/bin/soloist --device-name Quickshell --cache-size 1000 --ws 127.0.0.1:0
+Restart=on-failure
+RestartSec=10
+# 10: this build is older than 90 days and has to be updated
+RestartPreventExitStatus=10
+
+[Install]
+WantedBy=default.target

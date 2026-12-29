@@ -59,7 +59,7 @@ grep -q '^ID=arch' /etc/os-release 2>/dev/null || grep -q '^ID_LIKE=.*arch' /etc
 core=(
     # Desktop
     hyprland hyprlock hyprsunset xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
-    polkit-gnome qt6-wayland qt6-svg
+    polkit-gnome qt6-wayland qt6-svg qt6-imageformats
     # Shell (bar, notifications, widgets), launcher, theme, wallpaper
     quickshell qt6-multimedia qt6-multimedia-ffmpeg ffmpeg rofi matugen awww
     # Terminal and fonts

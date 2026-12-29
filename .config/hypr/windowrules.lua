@@ -29,6 +29,14 @@ hl.window_rule({
     center = true,
 })
 
+-- Spotify window (Quickshell, Super+G)
+hl.window_rule({
+    match  = { class = "^(org.quickshell)$", title = "^(Spotify)$" },
+    float  = true,
+    size   = "1040 680",
+    center = true,
+})
+
 -- Update terminal opened by the update menu (Super+U)
 hl.window_rule({
     match  = { class = "^(updates)$" },

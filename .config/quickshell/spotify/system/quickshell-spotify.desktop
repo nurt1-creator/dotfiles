@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Spotify
+Comment=Spotify window of the Quickshell desktop
+Exec=qs ipc call spotify open
+Icon=spotify
+Categories=AudioVideo;Audio;Player;
+Keywords=music;
+StartupNotify=false

@@ -1,0 +1,6 @@
+singleton Spotify 1.0 Spotify.qml
+SpotifyWindow 1.0 SpotifyWindow.qml
+Slide 1.0 Slide.qml
+Cover 1.0 Cover.qml
+TrackRow 1.0 TrackRow.qml
+SideRow 1.0 SideRow.qml
