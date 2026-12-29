@@ -63,3 +63,8 @@ output_path = "~/.local/share/color-schemes/Matugen.colors"
 input_path  = "~/.config/matugen/templates/nvim.lua"
 output_path = "~/.config/nvim/lua/matugen_colors.lua"
 post_hook   = "pkill -USR1 -x nvim; true"
+
+# Firefox start page (~/.config/startpage/index.html)
+[templates.startpage]
+input_path  = "~/.config/matugen/templates/startpage.js"
+output_path = "~/.config/startpage/colors.js"

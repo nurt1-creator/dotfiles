@@ -1,0 +1,306 @@
+<!doctype html>
+<!--
+  Firefox start page in the style of the desktop: the current wallpaper and one
+  glass panel. Colors come from colors.js, which matugen rewrites with the wallpaper.
+  Makes no network requests. Links are edited on the page and kept in localStorage.
+
+  Type to filter links · Up/Down: select · Enter: open or search · Esc: clear
+  Search prefixes: "yt ", "gh ", "aw " (ArchWiki), "aur "
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="darkreader-lock">
+<title>Start</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --primary: #80d5d3; --on-primary: #003736; --surface: #0e1514; --field: #2f3635;
+    --text: #dde4e2; --dim: #bec9c7;
+    --red: #e06c75; --green: #98c379; --yellow: #e5c07b; --blue: #61afef; --magenta: #c678dd; --cyan: #56b6c2;
+    /* Same radii and glass as Theme.qml */
+    --radius: 14px; --radius-inner: 10px;
+    --glass: color-mix(in srgb, var(--surface) 72%, transparent);
+    --glass-field: color-mix(in srgb, var(--field) 45%, transparent);
+    --glass-border: color-mix(in srgb, var(--primary) 30%, transparent);
+    --glass-selected: color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body {
+    background: var(--surface) center / cover no-repeat fixed;
+    color: var(--text);
+    font: 700 14px/1.4 "JetBrains Mono", monospace;
+    font-variant-ligatures: none;
+    padding: 28px;
+    overflow: hidden;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .icon { font: 400 20px/1 "Material Symbols Rounded"; color: var(--primary); }
+
+  /* ---------- Panel ---------- */
+  #panel {
+    position: relative;
+    width: min(440px, 100%);
+    height: 100%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius);
+    background: var(--glass);
+    backdrop-filter: blur(24px);
+    animation: enter .45s cubic-bezier(.25, 1, .5, 1);
+  }
+  @keyframes enter { from { opacity: 0; transform: translateX(-24px); } }
+
+  /* The frame fills clockwise as the day passes, like the volume OSD */
+  #frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #frame rect { x: 1px; y: 1px; width: calc(100% - 2px); height: calc(100% - 2px); rx: 13px; fill: none; }
+  #frame .track { stroke: var(--glass-border); stroke-width: 1; }
+  #frame .day { stroke: var(--primary); stroke-width: 2; stroke-dasharray: 0 1; }
+
+  #clock { font-size: 122px; font-weight: 800; line-height: 1; letter-spacing: -.02em; margin-left: -6px; white-space: nowrap; }
+  #clock i { font-style: normal; color: var(--primary); }
+  #date { display: flex; justify-content: space-between; margin: 12px 0 30px; font-size: 15px; color: var(--dim); }
+
+  /* ---------- Search ---------- */
+  #search {
+    display: flex; align-items: center; gap: 10px;
+    height: 48px; padding: 0 14px; flex: none;
+    border: 1px solid var(--glass-border); border-radius: var(--radius-inner);
+    background: var(--glass-field);
+  }
+  #search:focus-within { border-color: var(--primary); }
+  #q { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: 0; }
+  input::placeholder { color: var(--dim); opacity: 1; }
+
+  /* ---------- List ---------- */
+  #list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; margin: 14px -10px; }
+  .row { display: flex; align-items: center; border-radius: var(--radius-inner); }
+  .row a {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px;
+    padding: 9px 10px; border-radius: var(--radius-inner);
+    color: inherit; text-decoration: none;
+  }
+  .row:hover, .row.sel { background: var(--glass-selected); }
+  .tag {
+    flex: none; width: 34px; height: 34px; display: grid; place-items: center;
+    border-radius: 8px; background: var(--glass-selected); color: var(--primary);
+    font-size: 13px;
+  }
+  .tag.icon { font-size: 20px; }
+  .row.sel .tag { background: var(--primary); color: var(--on-primary); }
+  .row.sel .tag.icon { color: var(--on-primary); }
+  .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .host { margin-left: auto; padding-left: 10px; font-size: 12px; font-weight: 400; color: var(--dim); white-space: nowrap; }
+  .del { width: 36px; height: 36px; border-radius: 8px; }
+  .del .icon { color: var(--red); }
+
+  /* ---------- Add form and footer ---------- */
+  #add { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 8px; margin-bottom: 16px; }
+  #add input {
+    min-width: 0; height: 40px; padding: 0 12px;
+    border: 1px solid var(--glass-border); border-radius: var(--radius-inner); background: var(--glass-field);
+  }
+  #add button { padding: 0 14px; border-radius: var(--radius-inner); background: var(--primary); color: var(--on-primary); }
+  footer { display: flex; align-items: center; justify-content: space-between; }
+  #dots { display: flex; gap: 8px; }
+  #dots i { width: 14px; height: 14px; border-radius: 50%; }
+  #edit { display: flex; align-items: center; gap: 8px; margin: -8px; padding: 8px; border-radius: 8px; color: var(--dim); }
+  #edit:hover { background: var(--glass-selected); color: var(--text); }
+
+  @media (max-width: 520px) { body { padding: 12px; } #panel { padding: 22px; } #clock { font-size: 25vw; } }
+  @media (max-height: 620px) { #clock { font-size: 72px; } #date { margin-bottom: 18px; } }
+  @media (prefers-reduced-motion: reduce) { #panel { animation: none; } }
+</style>
+</head>
+<body>
+<main id="panel">
+  <svg id="frame" aria-hidden="true"><rect class="track"/><rect class="day" pathLength="1"/></svg>
+
+  <div id="clock"><span id="hh"></span><i>:</i><span id="mm"></span></div>
+  <div id="date"><span id="day"></span><span id="passed" title="How much of the day has passed"></span></div>
+
+  <div id="search">
+    <span class="icon" aria-hidden="true">search</span>
+    <input id="q" autofocus autocomplete="off" spellcheck="false" placeholder="Open a link or search" aria-label="Open a link or search">
+  </div>
+
+  <div id="list"></div>
+
+  <form id="add" hidden>
+    <input id="name" required maxlength="24" autocomplete="off" placeholder="Name" aria-label="Name">
+    <input id="url" required autocomplete="off" placeholder="example.com" aria-label="Address">
+    <button>Add</button>
+  </form>
+
+  <footer>
+    <div id="dots" aria-hidden="true">
+      <i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--green)"></i><i style="background:var(--cyan)"></i><i style="background:var(--blue)"></i><i style="background:var(--magenta)"></i>
+    </div>
+    <button id="edit" type="button"><span class="icon" aria-hidden="true">edit</span><span id="editText">Edit links</span></button>
+  </footer>
+</main>
+
+<script>
+"use strict"
+const $ = id => document.getElementById(id)
+
+// ---------- Theme ----------
+let theme = ""
+window.setTheme = t => {
+    if (JSON.stringify(t) === theme) return
+    theme = JSON.stringify(t)
+    // The symlink always points to the current wallpaper; the query defeats the image cache
+    const img = new Image()
+    img.src = "../../.cache/current_wall?" + encodeURIComponent(t.wall)
+    // Swap colors and picture together, once the picture is ready
+    const mine = theme
+    img.decode().catch(() => {}).then(() => {
+        if (mine !== theme) return
+        for (const name in t.colors) document.documentElement.style.setProperty("--" + name, t.colors[name])
+        document.body.style.backgroundImage = `url("${img.src}")`
+    })
+}
+function loadTheme() {
+    const s = document.createElement("script")
+    s.src = "colors.js?" + Date.now()
+    s.onload = s.onerror = () => s.remove()
+    document.head.append(s)
+}
+loadTheme()
+// Follow the wallpaper while the page is open. Focus alone is not enough: it comes
+// back from the wallpaper picker before matugen has written the new colors
+setInterval(() => { if (!document.hidden) loadTheme() }, 2000)
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadTheme() })
+
+// ---------- Clock ----------
+function tick() {
+    const now = new Date()
+    const pad = n => String(n).padStart(2, "0")
+    const passed = (now.getHours() * 60 + now.getMinutes()) / 1440
+    $("hh").textContent = pad(now.getHours())
+    $("mm").textContent = pad(now.getMinutes())
+    $("day").textContent = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })
+    $("passed").textContent = "day " + Math.floor(passed * 100) + "%"
+    document.querySelector("#frame .day").style.strokeDasharray = passed + " 1"
+}
+tick()
+setInterval(tick, 1000)
+
+// ---------- Links ----------
+const KEY = "links"
+let links = [
+    { name: "GitHub", url: "https://github.com" },
+    { name: "YouTube", url: "https://www.youtube.com" },
+    { name: "Telegram", url: "https://web.telegram.org" },
+    { name: "Claude", url: "https://claude.ai" },
+    { name: "Proton Mail", url: "https://mail.proton.me" }
+]
+try { links = JSON.parse(localStorage.getItem(KEY)) ?? links } catch (e) { console.warn("links:", e) }
+
+const engines = {
+    yt: ["YouTube", "https://www.youtube.com/results?search_query="],
+    gh: ["GitHub", "https://github.com/search?q="],
+    aw: ["ArchWiki", "https://wiki.archlinux.org/index.php?search="],
+    aur: ["AUR", "https://aur.archlinux.org/packages?K="]
+}
+let editing = false
+let selected = -1
+
+function el(tag, cls, text) {
+    const e = document.createElement(tag)
+    e.className = cls
+    e.textContent = text
+    return e
+}
+function row(tag, name, note, url) {
+    const r = el("div", "row", ""), a = el("a", "", "")
+    a.href = url
+    a.append(tag, el("span", "name", name), el("span", "host", note))
+    r.append(a)
+    return r
+}
+function render() {
+    const text = $("q").value.trim(), low = text.toLowerCase()
+    const [, key, rest] = text.match(/^(\S+)\s+(.+)$/) ?? []
+    const engine = Object.hasOwn(engines, key?.toLowerCase() ?? "") ? engines[key.toLowerCase()] : null
+    const rows = []
+
+    if (!engine) links.forEach((l, i) => {
+        if (!l.name.toLowerCase().includes(low)) return
+        const words = l.name.split(/\s+/)
+        const tag = words.length > 1 ? words[0][0] + words[1][0] : l.name.slice(0, 2)
+        const r = row(el("span", "tag", tag), l.name, editing ? "" : new URL(l.url).hostname.replace(/^www\./, ""), l.url)
+        if (editing) {
+            const d = el("button", "del", "")
+            d.type = "button"
+            d.ariaLabel = d.title = "Remove " + l.name
+            d.append(el("span", "icon", "delete"))
+            d.onclick = () => { links.splice(i, 1); save() }
+            r.append(d)
+        }
+        rows.push(r)
+    })
+    if (text) {
+        const [site, base] = engine ?? ["Google", "https://www.google.com/search?q="]
+        rows.push(row(el("span", "tag icon", "search"), engine ? rest : text, site, base + encodeURIComponent(engine ? rest : text)))
+    }
+    $("list").replaceChildren(...rows)
+    select(text ? 0 : -1)
+}
+function select(i) {
+    const rows = [...$("list").children]
+    selected = rows.length ? Math.max(-1, Math.min(i, rows.length - 1)) : -1
+    rows.forEach((r, n) => r.classList.toggle("sel", n === selected))
+    rows[selected]?.scrollIntoView({ block: "nearest" })
+}
+function save() {
+    localStorage.setItem(KEY, JSON.stringify(links))
+    render()
+}
+
+$("q").oninput = render
+$("q").onkeydown = e => {
+    if (e.isComposing) return
+    if (e.key === "ArrowDown") select(selected + 1)
+    else if (e.key === "ArrowUp") select(Math.max(0, selected - 1))
+    else if (e.key === "Enter") $("list").children[selected]?.querySelector("a").click()
+    else if (e.key === "Escape") { $("q").value = ""; render() }
+    else return
+    e.preventDefault()
+}
+// Typing anywhere goes to the search field
+addEventListener("keydown", e => {
+    if (e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.altKey && !e.metaKey && !e.target.closest?.("input")) $("q").focus()
+})
+
+$("edit").onclick = () => {
+    editing = !editing
+    $("add").hidden = !editing
+    $("editText").textContent = editing ? "Done" : "Edit links"
+    render()
+}
+$("add").onsubmit = e => {
+    e.preventDefault()
+    const raw = $("url").value.trim(), name = $("name").value.trim()
+    let url = null
+    try { url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : "https://" + raw) } catch (err) {}
+    const valid = url && /^(https?|file):$/.test(url.protocol)
+    $("url").setCustomValidity(valid ? "" : "Enter a web address, like example.com")
+    if (!valid || !name) { $("add").reportValidity(); return }
+    links.push({ name, url: url.href })
+    $("add").reset()
+    save()
+    $("name").focus()
+}
+$("url").oninput = () => $("url").setCustomValidity("")
+
+render()
+</script>
+</body>
+</html>
