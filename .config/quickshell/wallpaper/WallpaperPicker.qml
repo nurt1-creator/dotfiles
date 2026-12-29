@@ -1,10 +1,11 @@
 // Wallpaper picker (Super+I -> `qs ipc call wallpaper toggle`).
 // Big preview of the selected wallpaper + a strip of rounded cards at the bottom.
-// Two sources: local images and Wallhaven (wallhaven.cc, SFW only, no API key).
-// A Wallhaven image is downloaded into the local folder as online-<id> when it is
+// Sources: local images, Wallhaven (wallhaven.cc, SFW only, no API key) and live
+// wallpapers from MotionBGs (motionbgs.com, no API: the search page is parsed).
+// An online wallpaper is downloaded into the local folder as online-<id> when it is
 // applied; set-wall.sh deletes it once another wallpaper is set.
 // Left/Right or wheel: browse · Enter or double click: apply · Tab: switch source
-// Wallhaven: type and press Enter to search · Esc or click outside: close
+// Online: type and press Enter to search · Esc or click outside: close
 import QtQuick
 import Qt.labs.folderlistmodel
 import Quickshell
@@ -20,8 +21,11 @@ PanelWindow {
     property bool open: false
     property string current: ""          // path of the wallpaper in use
 
-    // ---------- Wallhaven ----------
-    property bool online: false          // false: local folder, true: Wallhaven
+    // ---------- Online sources ----------
+    property int source: 0               // index in sources
+    readonly property var sources: ["Local", "Wallhaven", "Live"]
+    readonly property bool online: source > 0
+    readonly property bool live: source === 2
     property string query: ""            // last search; empty = top of the month
     property int page: 0
     property int lastPage: 1
@@ -29,7 +33,7 @@ PanelWindow {
     property bool loading: false
     property string status: ""           // message shown instead of the file name
 
-    // Selected Wallhaven image, or null
+    // Selected online wallpaper, or null
     readonly property var webItem: online && strip.currentIndex >= 0 && strip.currentIndex < web.count
         ? web.get(strip.currentIndex) : null
 
@@ -44,13 +48,21 @@ PanelWindow {
         open = false
     }
     function grabFocus() { online ? search.forceActiveFocus() : content.forceActiveFocus() }
-    function setSource(web_) {
-        if (online === web_ || download.running) return
-        online = web_
+    function setSource(index) {
+        if (source === index || download.running) return
+        request++                        // drop the reply for the previous source
+        source = index
         status = ""
         grabFocus()
-        if (!online) currentProc.running = true
-        else if (web.count === 0) newSearch(search.text)
+        if (online) newSearch(search.text)
+        else currentProc.running = true
+    }
+
+    function searchIn(index, text) {
+        if (!open) show()
+        search.text = text
+        if (source === index) newSearch(text)
+        else setSource(index)
     }
 
     function setWall(path) {
@@ -65,13 +77,8 @@ PanelWindow {
         } else if (webItem && !download.running) {
             status = "Downloading…"
             download.target = webItem.filePath
-            download.command = ["sh", "-c",
-                // Killed with TERM when the picker closes: stop curl and leave no partial file
-                '[ -s "$2" ] && exit 0; mkdir -p "${2%/*}"; '
-                + 'trap \'kill $p; rm -f "$2.part"; exit 1\' TERM; '
-                + 'curl -fsSL --proto "=https" --connect-timeout 10 --max-time 120 -o "$2.part" "$1" & p=$!; '
-                + 'wait $p && mv "$2.part" "$2" || { rm -f "$2.part"; exit 1; }',
-                "sh", webItem.full, webItem.filePath]
+            download.command = [Quickshell.env("HOME") + "/.config/hypr/Scripts/fetch-wall.sh"]
+                .concat(live ? ["--live"] : [], [webItem.url, webItem.filePath])
             download.running = true
         }
     }
@@ -89,37 +96,74 @@ PanelWindow {
         loading = true
         if (web.count === 0) status = "Searching…"
         const id = ++request
+        const site = live ? "MotionBGs" : "Wallhaven"
+        const parse = live ? parseMotion : parseWallhaven
         const xhr = new XMLHttpRequest()
         xhr.onreadystatechange = () => {
             if (xhr.readyState !== XMLHttpRequest.DONE || id !== root.request) return
             root.loading = false
             if (xhr.status !== 200) {
                 root.status = xhr.status === 429 ? "Too many requests, try again in a minute"
-                    : xhr.status === 0 ? "No connection to Wallhaven" : "Wallhaven error " + xhr.status
+                    : xhr.status === 0 ? "No connection to " + site : site + " error " + xhr.status
                 return
             }
-            let reply
-            try { reply = JSON.parse(xhr.responseText) } catch (e) { root.status = "Wallhaven sent a bad reply"; return }
             const first = web.count === 0
-            root.page = reply.meta.current_page
-            root.lastPage = reply.meta.last_page
-            for (const w of reply.data) {
-                // The id becomes a file name: accept only what Wallhaven really uses
-                if (!/^[a-z0-9]+$/i.test(w.id) || !w.path.startsWith("https://w.wallhaven.cc/")) continue
-                const ext = w.file_type === "image/png" ? "png" : "jpg"
-                web.append({
-                    filePath: root.folder + "/online-" + w.id + "." + ext,
-                    full: w.path, thumb: w.thumbs.large,
-                    info: w.resolution + "  ·  " + (w.file_size / 1048576).toFixed(1) + " MB"
-                })
+            try { parse(xhr.responseText) } catch (e) {
+                console.warn(site + ":", e)
+                root.status = site + " sent a bad reply"
+                return
             }
-            if (first && web.count > 0 && root.online) strip.currentIndex = 0
+            if (first && web.count > 0) strip.currentIndex = 0
             root.status = web.count === 0 ? "Nothing found" : ""
         }
-        xhr.open("GET", "https://wallhaven.cc/api/v1/search?categories=110&purity=100&atleast=1920x1080&ratios=16x9"
-            + (query ? "&sorting=relevance&q=" + encodeURIComponent(query) : "&sorting=toplist&topRange=1M")
-            + "&page=" + (page + 1))
+        const q = encodeURIComponent(query), next = page + 1
+        xhr.open("GET", live
+            ? "https://motionbgs.com/" + (query ? "search?q=" + q + "&page=" + next : next > 1 ? next + "/" : "")
+            : "https://wallhaven.cc/api/v1/search?categories=110&purity=100&atleast=1920x1080&ratios=16x9"
+                + (query ? "&sorting=relevance&q=" + q : "&sorting=toplist&topRange=1M") + "&page=" + next)
         xhr.send()
+    }
+
+    // Both parsers fill web and update page / lastPage. Ids become file names,
+    // so only the characters the sites really use are accepted.
+    function parseWallhaven(text) {
+        const reply = JSON.parse(text)
+        page = reply.meta.current_page
+        lastPage = reply.meta.last_page
+        for (const w of reply.data) {
+            if (!/^[a-z0-9]+$/i.test(w.id) || !w.path.startsWith("https://w.wallhaven.cc/")) continue
+            const ext = w.file_type === "image/png" ? "png" : "jpg"
+            web.append({
+                filePath: folder + "/online-" + w.id + "." + ext,
+                url: w.path, full: w.path, thumb: w.thumbs.large, video: "",
+                info: w.resolution + "  ·  " + (w.file_size / 1048576).toFixed(1) + " MB"
+            })
+        }
+    }
+    function parseMotion(html) {
+        const site = "https://motionbgs.com"
+        const known = {}
+        for (let i = 0; i < web.count; i++) known[web.get(i).url] = true
+        for (const card of html.split("<a title=").slice(1)) {
+            const slug = card.match(/ href=\/([a-z0-9-]+)>/)
+            const image = card.match(/ src=\/i\/c\/364x205(\/media\/(\d+)\/[\w.-]+\.jpg)/)
+            const title = card.match(/class=ttl>([^<]*)</)
+            if (!slug || !image || !title) continue
+            const url = site + "/dl/hd/" + image[2]      // 1920x1080
+            if (known[url]) continue
+            known[url] = true
+            web.append({
+                filePath: folder + "/online-motionbgs-" + image[2] + ".jpg",
+                url: url,
+                full: site + "/i/c/960x540" + image[1],
+                thumb: site + "/i/c/364x205" + image[1],
+                video: site + "/media/" + image[2] + "/" + slug[1] + ".960x540.mp4",
+                info: title[1].replace(/&#0?39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
+            })
+        }
+        page++
+        const next = page + 1
+        lastPage = html.includes("page=" + next) || html.includes("href=/" + next + "/") ? next : page
     }
 
     ListModel { id: web }
@@ -137,13 +181,9 @@ PanelWindow {
     IpcHandler {
         target: "wallpaper"
         function toggle(): void { root.open ? root.hide() : root.show() }
-        // Open the picker with Wallhaven results
-        function search(text: string): void {
-            if (!root.open) root.show()
-            search.text = text
-            if (root.online) root.newSearch(text)
-            else { web.clear(); root.setSource(true) }
-        }
+        // Open the picker with search results: images or live wallpapers
+        function search(text: string): void { root.searchIn(1, text) }
+        function live(text: string): void { root.searchIn(2, text) }
     }
 
     // Which wallpaper is in use right now
@@ -198,7 +238,7 @@ PanelWindow {
 
         Keys.onPressed: e => {
             if (e.key === Qt.Key_Escape) root.hide()
-            else if (e.key === Qt.Key_Tab) root.setSource(!root.online)
+            else if (e.key === Qt.Key_Tab) root.setSource((root.source + 1) % root.sources.length)
             else if (e.key === Qt.Key_Return || e.key === Qt.Key_Enter || e.key === Qt.Key_Space) root.apply()
             else if (e.key === Qt.Key_Left || e.key === Qt.Key_H) strip.decrementCurrentIndex()
             else if (e.key === Qt.Key_Right || e.key === Qt.Key_L) strip.incrementCurrentIndex()
@@ -226,12 +266,12 @@ PanelWindow {
                     anchors.centerIn: parent
                     spacing: 4
                     Repeater {
-                        model: ["Local", "Wallhaven"]
+                        model: root.sources
                         Rectangle {
                             id: tab
                             required property int index
                             required property string modelData
-                            readonly property bool active: root.online === (index === 1)
+                            readonly property bool active: root.source === index
                             width: tabText.implicitWidth + 28
                             height: 32
                             radius: Theme.radiusInner
@@ -248,7 +288,7 @@ PanelWindow {
                             }
                             HoverHandler { id: tabHover; cursorShape: Qt.PointingHandCursor }
                             // A MouseArea keeps the click from closing the picker
-                            MouseArea { anchors.fill: parent; onClicked: root.setSource(tab.index === 1) }
+                            MouseArea { anchors.fill: parent; onClicked: root.setSource(tab.index) }
                         }
                     }
                 }
@@ -286,7 +326,7 @@ PanelWindow {
                     // Arrows browse the strip. Enter searches if the text changed, otherwise applies
                     Keys.onPressed: e => {
                         if (e.key === Qt.Key_Escape) root.hide()
-                        else if (e.key === Qt.Key_Tab) root.setSource(false)
+                        else if (e.key === Qt.Key_Tab) root.setSource((root.source + 1) % root.sources.length)
                         else if (e.key === Qt.Key_Left) strip.decrementCurrentIndex()
                         else if (e.key === Qt.Key_Right) strip.incrementCurrentIndex()
                         else if (e.key === Qt.Key_Return || e.key === Qt.Key_Enter) {
@@ -300,7 +340,7 @@ PanelWindow {
                     Text {
                         visible: !search.text
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Search Wallhaven, Enter to find"
+                        text: "Search " + (root.live ? "MotionBGs" : "Wallhaven") + ", Enter to find"
                         font: search.font
                         color: Theme.textDim
                     }
@@ -319,7 +359,7 @@ PanelWindow {
             border.width: 1
             border.color: Theme.glassBorder
 
-            // Wallhaven: the small thumbnail shows until the full image is loaded
+            // Online: the small thumbnail shows until the full image is loaded
             Image {
                 anchors.fill: parent
                 source: root.webItem?.thumb ?? ""
@@ -351,6 +391,14 @@ PanelWindow {
                 Behavior on opacity { NumberAnimation { duration: 180 } }
             }
 
+            // Live wallpapers: a short moving preview over the picture
+            Loader {
+                anchors.fill: parent
+                active: root.live && root.open
+                source: "LivePreview.qml"
+                onLoaded: item.url = Qt.binding(() => rest.url ? (root.webItem?.video ?? "") : "")
+            }
+
             MouseArea { anchors.fill: parent; onDoubleClicked: root.apply() }
         }
 
@@ -374,7 +422,7 @@ PanelWindow {
             orientation: ListView.Horizontal
             spacing: 18
             model: root.online ? web : files
-            // Next page of Wallhaven results when the end is near
+            // Next page of online results when the end is near
             onCurrentIndexChanged: if (root.online && web.count > 0 && currentIndex >= web.count - 6) root.fetchPage()
             clip: false
             focus: false

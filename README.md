@@ -38,7 +38,7 @@ One glass island at the top, one accent color taken from the wallpaper, the same
 - **Music widget.** Cover, track info, a seekable progress bar and controls for any MPRIS player (Spotify, the browser, mpv…).
 - **On-screen indicators.** Volume (the border of the pill fills up like a ring) and keyboard layout.
 - **Keybind cheatsheet with an editor.** `Super + /` shows every keybind; hover a row and click the pencil to change it.
-- **Wallpaper picker.** Big preview and a strip of wallpapers (`Super + I`). Press `Tab` to search [Wallhaven](https://wallhaven.cc) and set a wallpaper from it; the downloaded image is deleted when you switch to another one.
+- **Wallpaper picker.** Big preview and a strip of wallpapers (`Super + I`). Press `Tab` to search [Wallhaven](https://wallhaven.cc) or live (video) wallpapers from [MotionBGs](https://motionbgs.com) and set one; the downloaded file is deleted when you switch to another one.
 - **rofi menus** in the same style: apps, windows, screenshots, clipboard history with image previews, power menu.
 - **Firefox start page** with the current wallpaper and its colors: clock, links and search in one glass panel. To use it, set `file:///home/YOUR_USER/.config/startpage/index.html` as the home page in the Firefox settings.
 - **Lock screen** (hyprlock) with the blurred wallpaper.

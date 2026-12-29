@@ -61,7 +61,7 @@ core=(
     hyprland hyprlock hyprsunset xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
     polkit-gnome qt6-wayland qt6-svg
     # Shell (bar, notifications, widgets), launcher, theme, wallpaper
-    quickshell rofi matugen awww
+    quickshell qt6-multimedia qt6-multimedia-ffmpeg ffmpeg rofi matugen awww
     # Terminal and fonts
     kitty zsh ttf-jetbrains-mono ttf-cascadia-code-nerd noto-fonts noto-fonts-emoji papirus-icon-theme
     # Audio, network, media
