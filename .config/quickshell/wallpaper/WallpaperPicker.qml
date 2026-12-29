@@ -1,7 +1,8 @@
 // Wallpaper picker (Super+I -> `qs ipc call wallpaper toggle`).
 // Big preview of the selected wallpaper + a strip of rounded cards at the bottom.
 // Two sources: local images and Wallhaven (wallhaven.cc, SFW only, no API key).
-// A Wallhaven image is downloaded into the local folder when it is applied.
+// A Wallhaven image is downloaded into the local folder as online-<id> when it is
+// applied; set-wall.sh deletes it once another wallpaper is set.
 // Left/Right or wheel: browse · Enter or double click: apply · Tab: switch source
 // Wallhaven: type and press Enter to search · Esc or click outside: close
 import QtQuick
@@ -107,7 +108,7 @@ PanelWindow {
                 if (!/^[a-z0-9]+$/i.test(w.id) || !w.path.startsWith("https://w.wallhaven.cc/")) continue
                 const ext = w.file_type === "image/png" ? "png" : "jpg"
                 web.append({
-                    filePath: root.folder + "/wallhaven-" + w.id + "." + ext,
+                    filePath: root.folder + "/online-" + w.id + "." + ext,
                     full: w.path, thumb: w.thumbs.large,
                     info: w.resolution + "  ·  " + (w.file_size / 1048576).toFixed(1) + " MB"
                 })

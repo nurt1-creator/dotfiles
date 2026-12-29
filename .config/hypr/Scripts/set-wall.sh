@@ -27,6 +27,11 @@ awww img "$wall" \
 mkdir -p "$HOME/.cache"
 ln -sfn "$wall" "$current"
 
+# Images downloaded by the wallpaper picker (online-*) are kept only while in use
+for old in "$walls"/online-*; do
+    [ -f "$old" ] && ! [ "$old" -ef "$wall" ] && rm -f -- "$old"
+done
+
 # Palette from the wallpaper -> kitty, rofi, window borders, quickshell
 if ! err=$(matugen image "$wall" -m dark --source-color-index 0 -q 2>&1); then
     notify-send "Theme" "matugen failed to build a palette: $err"

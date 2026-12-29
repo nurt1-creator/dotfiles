@@ -5,7 +5,7 @@ repo="$(cd "$(dirname "$0")" && pwd)"
 dirs=(hypr quickshell matugen rofi kitty fastfetch btop gtk-3.0 gtk-4.0 qt6ct nvim zed)
 for d in "${dirs[@]}"; do
     [ -d "$HOME/.config/$d" ] || continue
-    rsync -a --delete --exclude '*.7z' "$HOME/.config/$d/" "$repo/.config/$d/"
+    rsync -a --delete --exclude '*.7z' --exclude '/image/online-*' "$HOME/.config/$d/" "$repo/.config/$d/"
 done
 mkdir -p "$repo/.config/Code - OSS/User"
 cp "$HOME/.config/Code - OSS/User/settings.json" "$repo/.config/Code - OSS/User/"
