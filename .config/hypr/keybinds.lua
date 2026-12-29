@@ -60,8 +60,8 @@ bind(mainMod .. " + C", hl.dsp.exec_cmd(ide), { description = "Apps: Code editor
 bind(mainMod .. " + P", hl.dsp.exec_cmd("qs ipc call quicksettings toggle"), { description = "Menus: Quick settings" })
 bind(mainMod .. " + I", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"), { description = "Menus: Wallpaper picker" })
 bind(mainMod .. " + TAB", hl.dsp.exec_cmd(window), { description = "Menus: Window switcher" })
--- Switch keyboard layout; Quickshell shows the layout OSD
-bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"), { description = "System: Switch keyboard layout" })
+-- Switch keyboard layout; Quickshell shows the layout OSD. Works on the lock screen too (locked)
+bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"), { locked = true, description = "System: Switch keyboard layout" })
 
 -- Keybind cheatsheet (Quickshell). Every bind has a "Group: what it does"
 -- description; the cheatsheet reads them from Hyprland.

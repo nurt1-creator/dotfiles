@@ -38,7 +38,7 @@ One glass island at the top, one accent color taken from the wallpaper, the same
 - **Music widget.** Cover, track info, a seekable progress bar and controls for any MPRIS player (Spotify, the browser, mpv…).
 - **On-screen indicators.** Volume (the border of the pill fills up like a ring) and keyboard layout.
 - **Keybind cheatsheet with an editor.** `Super + /` shows every keybind; hover a row and click the pencil to change it.
-- **Wallpaper picker.** Big preview and a strip of wallpapers (`Super + I`).
+- **Wallpaper picker.** Big preview and a strip of wallpapers (`Super + I`). Press `Tab` to search [Wallhaven](https://wallhaven.cc) and download from it.
 - **rofi menus** in the same style: apps, windows, screenshots, clipboard history with image previews, power menu.
 - **Lock screen** (hyprlock) with the blurred wallpaper.
 
